@@ -4,7 +4,7 @@
 
 - Catalogues and price PDFs are sent personally on request. Do not publish PDF catalogues or direct download links in this repository's deployed files.
 - `Catalogue.html` and the four translated `catalogue.html` pages contain request forms with required email and telephone fields. Keep them `noindex, follow` and out of the sitemap.
-- The Pearl 15 mm budget offer is the last machine offer on each homepage, at `#offre-petit-budget`. Legacy Pearl product pages redirect there.
+- The Pearl 15 mm budget offer remains at `#offre-petit-budget`. Legacy Pearl product pages redirect there. On the French homepage, the approved plastic alternative follows the bronze models at `#version-plastique`.
 - All prices are written without thousands separators (for example, `2590 € HT`).
 
 ## Prices and offer scope — 27 October 2026
@@ -13,3 +13,11 @@
 - New Collection and other engraved/custom shapes are displayed from `3530 € HT`, according to shape and engraving complexity. Do not show them as included in the Bee promotion.
 - Standard bronze machines remain at `2930 € HT`; the existing Pearl budget offer is unchanged.
 - The Bee offer uses the complete-machine photograph and the close-up from `DSC00090.JPG`.
+
+## Approved plastic version — 6 December 2026
+
+- The French homepage presents the plastic alternative after the bronze models and links to `machine-plastique.html`.
+- Price for this model: `1790 € HT`, motorised machine with one roller pair; additional plastic roller pairs `300 € HT`. Shipping is calculated on order.
+- Keep “même concept”, less noble materials, small producers and small batches explicit. Bronze remains recommended for release, recipe versatility, low wear and engraving.
+- Plastic supports essential shapes without engraving. The illustrated candies reuse the existing Pastille, Hexagon, Oval and Pearl visuals, framed without rollers or dimension labels.
+- Keep the required email and French mobile fields in the enquiry form. Do not deploy preview notices or the preview form blocker.
