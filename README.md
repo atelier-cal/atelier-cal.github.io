@@ -21,3 +21,8 @@
 - Keep “même concept”, less noble materials, small producers and small batches explicit. Bronze remains recommended for release, recipe versatility, low wear and engraving.
 - Plastic supports essential shapes without engraving. The illustrated candies reuse the existing Pastille, Hexagon, Oval and Pearl visuals, framed without rollers or dimension labels.
 - Keep the required email and French mobile fields in the enquiry form. Do not deploy preview notices or the preview form blocker.
+
+## Bronze budget price — 7 December 2026
+
+- Present the Pearl 15 mm machine as the bronze budget offer at `2590 € HT`, with a motor and one pair of bronze rollers, on all five homepages.
+- This current price has no announced expiry date. Keep the homepage card and quote selection independent of the ended October campaign clock; do not substitute a current-price enquiry placeholder.

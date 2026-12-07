@@ -12,10 +12,9 @@
   }
   const update = () => {
     const pearl = select.value === 'Bronze Perle 15 mm';
-    const expired = globalThis.CalOfferClock?.read().phase === 'expired';
-    note.hidden = !pearl || expired;
-    source.value = !pearl ? originalSource : expired
-      ? 'Demande de tarif actuel - Bronze Perle 15 mm'
+    // The current bronze budget price is independent of the ended October campaign.
+    note.hidden = !pearl;
+    source.value = !pearl ? originalSource
       : 'Offre petit budget - Bronze Perle 15 mm - 2590 EUR HT';
   };
   select.addEventListener('change', update);
