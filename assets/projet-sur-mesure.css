@@ -1,0 +1,28 @@
+.cal-project{padding:90px 0;background:#111917;color:#f5f1e8;scroll-margin-top:96px}
+.cal-project-wrap{width:min(1180px,calc(100% - 40px));margin:auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:70px;align-items:center}
+.cal-project .eyebrow{color:#d5ad65;margin:0 0 22px;font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.cal-project h2{color:#f5f1e8;font-size:clamp(34px,4.7vw,62px);line-height:1.08;letter-spacing:-.04em;margin:0 0 24px}
+.cal-project-intro{font-size:18px;line-height:1.7;color:#d0d5cf;max-width:620px}
+.cal-project-tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:25px 0 30px}
+.cal-project-tags li{padding:7px 12px;border:1px solid #d5ad6555;border-radius:99px;color:#e8c98f;font-size:13px}
+.cal-project .cal-project-button{display:inline-flex;align-items:center;gap:16px;padding:14px 22px;border-radius:99px;background:#d5ad65;color:#111917;font-size:15px;font-weight:750;text-decoration:none}
+.cal-project-button:hover{background:#e6c286!important}
+.cal-project-recall{color:#b4beb7;font-size:14px;max-width:490px;margin:17px 0 0;line-height:1.6}
+.cal-project-film{margin:0;justify-self:center;width:min(100%,310px)}
+.cal-project-film video{display:block;width:100%;height:auto;aspect-ratio:478/850;border:1px solid #d5ad6533;border-radius:20px;object-fit:contain;background:#080b09;box-shadow:0 22px 50px #0005}
+.cal-project-film figcaption{font-size:12px;color:#c5b794;line-height:1.6;margin-top:12px;text-align:center}
+.cal-project-page .project-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cal-project-page .project-step{border-top:1px solid #d5ad6560;padding:24px 0}
+.cal-project-page .project-step>b{color:#d5ad65;font-size:14px;letter-spacing:.12em}
+.cal-project-page .project-step h3{margin:15px 0 12px;font-size:22px}
+.cal-project-page .project-step p{color:#b6bdb7;line-height:1.7}
+.cal-project-page #projet-form{scroll-margin-top:90px}
+.cal-project-page .form-card>p{max-width:700px}
+.cal-project-page .project-privacy{font-size:13px;color:#b6bdb7;margin-top:20px}
+.cal-project-page .project-direct{margin-top:24px;line-height:1.7;overflow-wrap:anywhere}
+.cal-project-page .project-direct a{color:#e8c98f}
+.cal-project-page .project-language{display:flex;justify-content:center;gap:15px;padding:12px 20px;font-size:13px;border-bottom:1px solid #ffffff15}
+.cal-project-page .project-language a[aria-current]{color:#e8c98f;text-decoration:underline}
+.cal-project :focus-visible,.cal-project-page :focus-visible{outline:3px solid #d5ad65;outline-offset:4px}
+@media(max-width:850px){.cal-project-wrap{gap:35px;grid-template-columns:minmax(0,1fr) minmax(230px,.7fr)}.cal-project{padding:64px 0}.cal-project-page .project-steps{grid-template-columns:1fr}}
+@media(max-width:620px){.cal-project-wrap{grid-template-columns:1fr;gap:36px}.cal-project h2{font-size:36px}.cal-project-intro{font-size:16px}.cal-project-film{width:min(100%,290px)}.cal-project{padding:54px 0}.cal-project-tags{margin:20px 0 25px}}

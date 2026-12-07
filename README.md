@@ -26,3 +26,10 @@
 
 - Present the Pearl 15 mm machine as the bronze budget offer at `2590 € HT`, with a motor and one pair of bronze rollers, on all five homepages.
 - This current price has no announced expiry date. Keep the homepage card and quote selection independent of the ended October campaign clock; do not substitute a current-price enquiry placeholder.
+
+## Approved custom-frame presentation — 7 December 2026
+
+- All five homepages include the approved custom-project section at `#projet-sur-mesure`, with the original 15-second machining montage, user-controlled playback and no autoplay.
+- `sur-mesure.html` in each language presents custom roller machines for professionals, including larger frames according to their requirements. Describe the process as enquiry, callback and a tailored quotation; do not assign a standard roller price to a custom frame.
+- Keep the required name, email, phone and project-description fields. The French mobile number uses the existing +33 6 / +33 7 format. Enquiries use the site's existing Formspree endpoint.
+- Preserve existing homepage images, hero, prices and other offers. Preview notices and form blockers must never be deployed.
