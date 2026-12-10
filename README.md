@@ -33,3 +33,12 @@
 - `sur-mesure.html` in each language presents custom roller machines for professionals, including larger frames according to their requirements. Describe the process as enquiry, callback and a tailored quotation; do not assign a standard roller price to a custom frame.
 - Keep the required name, email, phone and project-description fields. The French mobile number uses the existing +33 6 / +33 7 format. Enquiries use the site's existing Formspree endpoint.
 - Preserve existing homepage images, hero, prices and other offers. Preview notices and form blockers must never be deployed.
+
+## Approved quote configurator — 11 December 2026
+
+- The approved French configurator is available at `devis.html`, then `configurateur-devis.html?version=bronze` or `?version=plastique`. Homepage desktop/mobile quote links and main machine quote buttons use it.
+- One motorised machine with one roller pair included; compatible extra pairs can be added. Buttons say “Choisir cette machine” / “Retirer cette machine”. Keep the reviewed photographs and dimensions.
+- The current machine discounts use FETES2026 until 31 December 2026 at 23:59 Paris time. The configurator switches Pearl 2590 to 2930 EUR, standard bronze 2930 to 3260 EUR and Bee 3260 to 3860 EUR at the cutoff. Plastic remains 1790 EUR. Extra custom pair 2580 EUR; 5% off eligible extra pairs from two extra pairs. Shipping FR 75 EUR, IT/ES 150 EUR, other destinations on quotation.
+- Live submission uses the existing free Formspree form. Send the full readable quote text with customer information, reference, date, selections, discounts, shipping and manufacturing conditions. No files or automatic client email. Customers can download the locally generated PDF and email photos separately with the reference.
+- Submission requires review and confirmation; errors retain the current data. No automatic retry. This is a quote request requiring Atelier Cal confirmation, not a binding order or electronic signature. Never publish bank details or example/customer quotes.
+- The approved end-to-end test was received in Formspree and the IONOS inbox on 10 December. Quote PDF rendering, single-machine selection, extra-pair discounts and year-end pricing were checked before publication.
