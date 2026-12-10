@@ -42,3 +42,7 @@
 - Live submission uses the existing free Formspree form. Send the full readable quote text with customer information, reference, date, selections, discounts, shipping and manufacturing conditions. No files or automatic client email. Customers can download the locally generated PDF and email photos separately with the reference.
 - Submission requires review and confirmation; errors retain the current data. No automatic retry. This is a quote request requiring Atelier Cal confirmation, not a binding order or electronic signature. Never publish bank details or example/customer quotes.
 - The approved end-to-end test was received in Formspree and the IONOS inbox on 10 December. Quote PDF rendering, single-machine selection, extra-pair discounts and year-end pricing were checked before publication.
+
+## Plastic shapes correction — 11 December 2026
+
+- Plastic machines and extra pairs offer Pastille ronde, Hexagone, Pastille ovale, Perle and Pastille triangulaire. Rectangle is no longer offered. The product page and enquiry choices follow the same list. Bronze shapes and all prices are unchanged.
