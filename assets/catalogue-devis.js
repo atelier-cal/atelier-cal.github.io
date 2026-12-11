@@ -229,9 +229,9 @@
       const candy={ 'Pastille ronde':['/modele-pastille.webp','306.81818%','-17.04545%','-34.09091%'],Hexagone:['/modèle-hexagone.webp','308.57143%','-18.57143%','-28.57143%'],'Pastille ovale':['/modele-pastille-ovale.webp','317.64706%','-17.05882%','-41.17647%'],Perle:['/modele-perle.webp','400%','-61.11111%','-57.40741%']}[form];
       if(candy){const crop=el('div',undefined,'candy-crop'),img=el('img');img.src=candy[0];img.alt=form;img.loading='lazy';[img.style.width,img.style.left,img.style.top]=candy.slice(1);crop.append(img);box.append(crop);return box;}
     }else{
-      src=form==='Pastille'?'/photos/rouleauxpastille.webp':form==='Hexagone'?'/assets/images/rouleaux/rouleau-bronze-hexagone-photo.webp':form.startsWith('Carré')?'/assets/images/rouleaux/rouleau-bronze-carre-photo.webp':form==='Pastille ovale'?'/assets/images/rouleaux/rouleau-bronze-pastille-ovale-photo.jpeg':form.startsWith('Œuf')?'/assets/images/rouleaux/rouleau-bronze-oeuf-15x9-5-photo.jpeg':form==='Signature Feuille'?'/assets/images/rouleaux/rouleau-bronze-feuille.webp':p.image;
+      src=form==='Pastille'?'/photos/rouleauxpastille.webp':form==='Hexagone'?'/assets/images/rouleaux/rouleau-bronze-hexagone-photo.webp':form.startsWith('Carré')?'/assets/images/rouleaux/rouleau-bronze-carre-marbre.jpeg':form==='Pastille ovale'?'/assets/images/rouleaux/rouleau-bronze-pastille-ovale-photo.jpeg':form.startsWith('Œuf')?'/assets/images/rouleaux/rouleau-bronze-oeuf-15x9-5-photo.jpeg':form==='Signature Feuille'?'/assets/images/rouleaux/rouleau-bronze-feuille.webp':p.image;
     }
-    if(src){const img=el('img');img.src=src;img.alt=form;img.loading='lazy';if(form==='Pastille ovale')box.classList.add('rotate-roller');box.append(img);}else{box.append(el('span','Forme essentielle'),el('strong',form));box.classList.add('shape-text-visual');}
+    if(src){const img=el('img');img.src=src;img.alt=form;img.loading='lazy';if(form==='Pastille ovale')box.classList.add('rotate-roller');if(form.startsWith('Carré')){box.classList.add('square-roller-photo');img.width=908;img.height=2016;}box.append(img);}else{box.append(el('span','Forme essentielle'),el('strong',form));box.classList.add('shape-text-visual');}
     return box;
   }
   function updateShapeSelection(){
