@@ -59,3 +59,9 @@
 
 - Cœur appears first in the bronze configurator, keeping both Square shapes available. Standard bronze machine package: 2930 EUR during FETES2026, 3260 EUR afterward; extra standard bronze pair: 1980 EUR. Dimensions confirmed by the user: 19 × 17 mm, thickness 9.5 mm.
 - The original supplied roller PNG is unchanged; CSS rotates it horizontally. A button switches to the archived exact V5 tip-4-mm CAD face preview, clearly identified as 3D rather than a finished-candy photograph. The internal tip measurement is not displayed as the overall thickness.
+
+## Christmas welcome — 11 December 2026
+
+- All five homepages show a festive welcome dialog, after the cookie choice, until 31 December 2026 at 23:59 Paris time. The campaign has a fixed cutoff at 2027-01-01T00:00:00+01:00.
+- The dialog links to the online quote builder and the business email, and can be dismissed with OK, the close button or Escape. Dismissal is remembered for the tab session across languages; there is no repeat popup during navigation.
+- The foreign-language versions identify the quote builder as French. Existing machine prices and offer conditions are unchanged.
