@@ -9,13 +9,14 @@
   }
   const money = n => new Intl.NumberFormat('fr-FR', {useGrouping:false,maximumFractionDigits:2}).format(n) + ' €';
   const products = [
+    {id:'coeur',name:'Bronze · Cœur',tag:'Nouveau',description:'La machine motorisée avec sa paire de rouleaux Cœur en bronze, sans gravure.',image:'/assets/images/rouleaux/rouleau-bronze-coeur-v5-photo.png',price:2930,nextPrice:3260,forms:['Cœur']},
     {id:'perle',name:'Bronze Perle 15 mm',tag:'Petit budget · Bronze',description:'La machine motorisée et sa paire de rouleaux Perle Ø 15 mm.',image:'/assets/images/rouleaux/rouleaux-bronze-perle-15mm-photo.webp',price:2590,nextPrice:2930,forms:['Perle Ø 15 mm']},
     {id:'standard',name:'Bronze · Formes essentielles',tag:'Polyvalente',description:'Pour les bonbons au miel, le sucre cuit et la nougatine. Une paire de rouleaux incluse.',image:'/assets/images/machine-rouleaux-bronze.webp',price:2930,nextPrice:3260,forms:['Pastille','Hexagone','Carré environ 18 mm','Carré environ 27 mm','Pastille ovale','Œuf · H 15 mm · Ø 9,5 mm']},
     {id:'abeille',name:'Signature Abeille',tag:'Gravure Abeille',description:'La machine motorisée avec sa paire de rouleaux en bronze gravés Abeille.',image:'/assets/images/rouleaux/rouleaux-bronze-abeille-photo.webp',price:3260,nextPrice:3860,forms:['Signature Abeille']},
     {id:'creation',name:'Gravure & personnalisation',tag:'Votre identité',description:'Motif, logo ou forme personnalisée. Tarif final selon la complexité, après étude.',image:'/assets/images/rouleaux/rouleau-bronze-personnalise-cal.webp',price:3530,from:true,custom:true,forms:['Signature Feuille','Mon motif / mon logo','Ma forme sur mesure']},
     {id:'plastic',name:'Version plastique',tag:'Petites productions',description:'Même concept, matériaux moins nobles. Formes essentielles sans gravure, pour une production ciblée.',image:'/assets/images/plastique/machine-complete.png',contain:true,price:1790,forms:['Pastille ronde','Hexagone','Pastille ovale','Perle','Pastille triangulaire']},
     {id:'frame',name:'Bâti sur mesure',tag:'Votre cahier des charges',description:'Un bâti plus grand ou des exigences particulières ? Définissons la machine adaptée à votre atelier.',image:'/assets/images/machines-atelier-cal.webp',price:null,custom:true,forms:['Bâti selon mes exigences']},
-    {id:'rollers-standard',kind:'rollers',name:'Paire bronze · Formes standard',tag:'Paire supplémentaire',description:'Une paire de rouleaux en bronze, sans machine. Choisissez une forme standard pour compléter votre équipement.',image:'/assets/images/rouleaux/rouleau-bronze-hexagone-photo.webp',price:1980,forms:['Pastille','Hexagone','Carré environ 18 mm','Carré environ 27 mm','Pastille ovale','Œuf · H 15 mm · Ø 9,5 mm','Perle Ø 15 mm']},
+    {id:'rollers-standard',kind:'rollers',name:'Paire bronze · Formes standard',tag:'Paire supplémentaire',description:'Une paire de rouleaux en bronze, sans machine. Choisissez une forme standard pour compléter votre équipement.',image:'/assets/images/rouleaux/rouleau-bronze-hexagone-photo.webp',price:1980,forms:['Cœur','Pastille','Hexagone','Carré environ 18 mm','Carré environ 27 mm','Pastille ovale','Œuf · H 15 mm · Ø 9,5 mm','Perle Ø 15 mm']},
     {id:'rollers-engraved',kind:'rollers',name:'Paire bronze · Avec gravure',tag:'Paire supplémentaire',description:'Une paire en bronze, avec gravure sur un rouleau. Collection Signature ou votre motif, sans machine.',image:'/assets/images/rouleaux/rouleaux-bronze-abeille-photo.webp',price:2580,forms:['Signature Abeille','Signature Feuille','Mon motif / mon logo']},
     {id:'rollers-plastic',kind:'rollers',name:'Paire de rouleaux plastique',tag:'Paire supplémentaire',description:'Une paire pour la version plastique. Formes essentielles sans gravure, sans machine.',price:300,forms:['Pastille ronde','Hexagone','Pastille ovale','Perle','Pastille triangulaire']},
     {id:'rollers-custom',kind:'rollers',name:'Paire bronze · Forme sur mesure',tag:'Paire supplémentaire',description:'Une paire de rouleaux en bronze pour votre forme sur mesure, sans machine.',price:2580,custom:true,forms:['Ma forme sur mesure']}
@@ -38,7 +39,7 @@
     if(p.id==='plastic')return ['Bâti à cylindres motorisé - version plastique (POM).','Une paire de rouleaux en plastique (POM) incluse, interchangeable sur les axes.','Forme essentielle sans gravure, pour bonbons en sucre cuit ou au miel.'];
     const details=['Bâti à cylindres motorisé avec cadre en aluminium anodisé.','Une paire de rouleaux interchangeables en bronze incluse.'];
     if(p.id==='abeille'||(p.id==='creation'&&form!=='Ma forme sur mesure'))details.push('Gravure sur un rouleau de la paire.');
-    if(['perle','standard'].includes(p.id))details.push('Forme sans gravure.');
+    if(['perle','standard','coeur'].includes(p.id))details.push('Forme sans gravure.');
     if(p.custom)details.push('Personnalisation et tarif définitif à confirmer après étude.');
     return details;
   }
@@ -46,7 +47,7 @@
   function shapeDimensions(p,form){
     if(familyOf(p)!=='bronze')return '';
     if(form.startsWith('Œuf'))return 'Hauteur 15 mm · Diamètre maximal 9,5 mm';
-    return {Pastille:'20 × 12 mm · Épaisseur 10 mm',Hexagone:'Diamètre extérieur 18 mm','Carré environ 18 mm':'Côté environ 18 mm','Carré environ 27 mm':'Côté environ 27 mm','Pastille ovale':'23 × 18 mm · Épaisseur 9,5 mm'}[form]||'';
+    return {'Cœur':'19 × 17 mm · Épaisseur 9,5 mm',Pastille:'20 × 12 mm · Épaisseur 10 mm',Hexagone:'Diamètre extérieur 18 mm','Carré environ 18 mm':'Côté environ 18 mm','Carré environ 27 mm':'Côté environ 27 mm','Pastille ovale':'23 × 18 mm · Épaisseur 9,5 mm'}[form]||'';
   }
   const familyProducts = version => ['bronze','plastique'].includes(version)?products.filter(p=>familyOf(p)===version):[];
   const priceAt = (p,now=new Date()) => now.getTime() >= cutoff && p.nextPrice ? p.nextPrice : p.price;
@@ -208,6 +209,22 @@
   function shapeVisual(form,p){
     const box=el('div',undefined,'shape-photo');
     let src=null;
+    if(p.id==='coeur'){
+      const gallery=el('div',undefined,'heart-gallery');
+      box.classList.add('heart-roller-photo');
+      const img=el('img');img.src=p.image;img.alt='Rouleau en bronze avec empreintes Cœur';img.loading='lazy';box.append(img);
+      const controls=el('div',undefined,'heart-gallery-actions');controls.setAttribute('role','group');controls.setAttribute('aria-label','Visuels du modèle Cœur');
+      const roller=el('button','Le rouleau'),candy=el('button','Le bonbon · 3D');
+      roller.type=candy.type='button';roller.setAttribute('aria-label','Voir le rouleau Cœur');candy.setAttribute('aria-label','Voir la forme du bonbon Cœur en 3D');
+      const selectPhoto=showCandy=>{
+        img.src=showCandy?'/assets/images/rouleaux/bonbon-coeur-19x17x9-5-apercu-3d.png':p.image;
+        img.alt=showCandy?'Aperçu 3D de la forme du bonbon Cœur, 19 × 17 × 9,5 mm':'Rouleau en bronze avec empreintes Cœur';
+        box.classList.toggle('heart-roller-photo',!showCandy);box.classList.toggle('heart-candy-photo',showCandy);
+        roller.setAttribute('aria-pressed',String(!showCandy));candy.setAttribute('aria-pressed',String(showCandy));
+      };
+      roller.addEventListener('click',()=>selectPhoto(false));candy.addEventListener('click',()=>selectPhoto(true));
+      selectPhoto(false);controls.append(roller,candy);gallery.append(box,controls);return gallery;
+    }
     if(currentVersion==='plastique'){
       const candy={ 'Pastille ronde':['/modele-pastille.webp','306.81818%','-17.04545%','-34.09091%'],Hexagone:['/modèle-hexagone.webp','308.57143%','-18.57143%','-28.57143%'],'Pastille ovale':['/modele-pastille-ovale.webp','317.64706%','-17.05882%','-41.17647%'],Perle:['/modele-perle.webp','400%','-61.11111%','-57.40741%']}[form];
       if(candy){const crop=el('div',undefined,'candy-crop'),img=el('img');img.src=candy[0];img.alt=form;img.loading='lazy';[img.style.width,img.style.left,img.style.top]=candy.slice(1);crop.append(img);box.append(crop);return box;}
@@ -240,10 +257,10 @@
     familyProducts(currentVersion).filter(p=>p.kind!=='rollers'&&p.id!=='frame').forEach(p=>p.forms.forEach((form,i)=>{
       const card=el('article',undefined,'shape-tile');card.dataset.machineProduct=p.id;card.dataset.shapeForm=form;
       const titleId='shape-title-'+p.id+'-'+i;card.setAttribute('aria-labelledby',titleId);card.append(shapeVisual(form,p));
-      const body=el('div',undefined,'shape-tile-body'),title=el('h3',form.startsWith('Œuf')?'Œuf':form);title.id=titleId;body.append(title);const dimensions=shapeDimensions(p,form);if(dimensions)body.append(el('p',dimensions,'shape-dimensions'));
+      const body=el('div',undefined,'shape-tile-body');if(p.id==='coeur')body.append(el('span','Nouveau','heart-new-label'));const title=el('h3',form.startsWith('Œuf')?'Œuf':form);title.id=titleId;body.append(title);const dimensions=shapeDimensions(p,form);if(dimensions)body.append(el('p',dimensions,'shape-dimensions'));
       const included=el('div',undefined,'tile-included'),machineLabel=el('strong','Machine motorisée','tile-price-label');
       machineLabel.append(el('span','+ 1 paire de rouleaux incluse'));
-      const machinePrice=el('div',undefined,'shape-price');machinePrice.dataset.priceFor=p.id;priceContent(p,machinePrice);
+      const machinePrice=el('div',undefined,'shape-price');machinePrice.dataset.priceFor=p.id;priceContent(p,machinePrice,priceAt(p),p.id==='coeur'?basePrice(p):null);
       const choose=el('button','Choisir cette machine','btn tile-choose');choose.type='button';choose.dataset.chooseMachine=p.id;choose.dataset.form=form;
       choose.setAttribute('aria-label','Choisir la machine motorisée avec 1 paire '+form+' incluse');choose.setAttribute('aria-pressed','false');choose.addEventListener('click',()=>chooseMachine(p,form,choose));
       const note=el('p',undefined,'machine-selection-message');note.dataset.machineFeedback='';note.id='machine-message-'+p.id+'-'+i;note.hidden=true;note.setAttribute('role','alert');choose.setAttribute('aria-describedby',note.id);

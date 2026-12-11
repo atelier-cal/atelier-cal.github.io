@@ -54,3 +54,8 @@
 - The choice lasts six months without resetting its timestamp on each visit. Analytics loads only after acceptance, and changing a choice updates analytics consent even if its script has already loaded. All five language scripts share this behavior.
 - The 5% extra-pair discount applies to bronze only, including custom bronze pairs. Plastic has no quantity discount in the cards, basket or generated quote. Checked: plastic machine 1790 EUR + two pairs 600 EUR + France shipping 75 EUR = 2465 EUR.
 - Mobile checks at 390 px and 320 px: readable quote access, cookie modal dismissal for both choices, retained choice on reload and no floating cookie badge.
+
+## Heart roller — 11 December 2026
+
+- Cœur appears first in the bronze configurator, keeping both Square shapes available. Standard bronze machine package: 2930 EUR during FETES2026, 3260 EUR afterward; extra standard bronze pair: 1980 EUR. Dimensions confirmed by the user: 19 × 17 mm, thickness 9.5 mm.
+- The original supplied roller PNG is unchanged; CSS rotates it horizontally. A button switches to the archived exact V5 tip-4-mm CAD face preview, clearly identified as 3D rather than a finished-candy photograph. The internal tip measurement is not displayed as the overall thickness.
