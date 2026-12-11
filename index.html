@@ -160,6 +160,12 @@
     }
     .header-cta:hover, .btn:hover { transform: translateY(-2px); }
     .mobile-nav { display: none; position: relative; }
+    .mobile-quote-cta { display: none; }
+    @media (max-width: 850px) {
+      .mobile-quote-cta { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; margin: 0 14px 12px; padding: 10px 12px; border-radius: 12px; background: var(--gold-bright); color: #14110b; font-size: 16px; font-weight: 800; line-height: 1.3; text-decoration: none; }
+      .mobile-quote-cta .new-label { padding: 4px 7px; border-radius: 5px; background: #14110b; color: #ffe4ab; font-size: 10px; letter-spacing: .04em; text-transform: uppercase; }
+      .mobile-quote-cta:focus-visible { outline-offset: 3px; }
+    }
     .mobile-nav summary {
       width: 44px;
       height: 44px;
@@ -563,7 +569,7 @@
 <meta name="twitter:image" content="https://atelier-cal.fr/assets/images/atelier-cal-facebook-1200x630.jpg">
 <meta name="twitter:image:alt" content="Machine Atelier CAL équipée de rouleaux en bronze">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://atelier-cal.fr/#organization","name":"Atelier CAL","url":"https://atelier-cal.fr/","logo":"https://atelier-cal.fr/logo-atelier-cal.png","image":"https://atelier-cal.fr/assets/images/machine-rouleaux-bronze.webp","email":"contact@atelier-cal.fr","telephone":"+33677845435"},{"@type":"WebPage","@id":"https://atelier-cal.fr/#webpage","url":"https://atelier-cal.fr/","name":"Machines de confiserie professionnelles | Atelier CAL","inLanguage":"fr","primaryImageOfPage":{"@type":"ImageObject","url":"https://atelier-cal.fr/assets/images/machine-rouleaux-bronze.webp","contentUrl":"https://atelier-cal.fr/assets/images/machine-rouleaux-bronze.webp","width":1536,"height":1024,"caption":"Machine Atelier CAL équipée de rouleaux en bronze"},"isPartOf":{"@id":"https://atelier-cal.fr/#website"},"publisher":{"@id":"https://atelier-cal.fr/#organization"}},{"@type":"WebSite","@id":"https://atelier-cal.fr/#website","url":"https://atelier-cal.fr/","name":"Atelier CAL","publisher":{"@id":"https://atelier-cal.fr/#organization"}}]}</script>
-  <script defer src="/assets/analytics-consent.js?v=20260904"></script>
+  <script defer src="/assets/analytics-consent.js?v=20261211"></script>
   <link rel="stylesheet" href="/assets/offres.css?v=20261020-relaunch">
   <script defer src="/assets/offer-clock.js?v=20261020-relaunch"></script>
   <script defer src="/assets/offres.js?v=20261020-relaunch"></script>
@@ -614,6 +620,7 @@
       </details>
       </div>
     </div>
+    <a class="mobile-quote-cta" href="/devis.html"><span class="new-label">Nouveau</span><span>Composer mon devis</span><span aria-hidden="true">→</span></a>
   </header>
 
   <main id="contenu">

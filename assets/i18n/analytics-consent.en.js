@@ -19,7 +19,7 @@
   const readChoice = () => {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey));
-      if (!saved || !['granted', 'denied'].includes(saved.choice) || Date.now() - saved.at > lifetime) {
+      if (!saved || !['granted', 'denied'].includes(saved.choice) || !Number.isFinite(saved.at) || saved.at > Date.now() || Date.now() - saved.at >= lifetime) {
         localStorage.removeItem(storageKey);
         return null;
       }
@@ -34,9 +34,10 @@
   };
 
   const enableAnalytics = () => {
+    window['ga-disable-' + measurementId] = false;
+    window.gtag('consent', 'update', { analytics_storage: 'granted' });
     if (analyticsLoaded) return;
     analyticsLoaded = true;
-    window.gtag('consent', 'update', { analytics_storage: 'granted' });
     window.gtag('js', new Date());
     window.gtag('config', measurementId, { send_page_view: true, anonymize_ip: true });
     const script = document.createElement('script');
@@ -46,46 +47,70 @@
   };
 
   const disableAnalytics = () => {
+    window['ga-disable-' + measurementId] = true;
     window.gtag('consent', 'update', { analytics_storage: 'denied' });
   };
 
   const style = document.createElement('style');
   style.textContent = `
-    .cal-consent{position:fixed;z-index:10020;left:16px;right:16px;bottom:16px;max-width:760px;margin:auto;padding:20px;border:1px solid rgba(213,171,91,.5);border-radius:16px;background:#141516;color:#fff;box-shadow:0 18px 55px rgba(0,0,0,.36);font:500 16px/1.5 Arial,sans-serif}
-    .cal-consent[hidden]{display:none}.cal-consent strong{display:block;margin-bottom:6px;font-size:18px}.cal-consent p{margin:0;color:rgba(255,255,255,.78)}.cal-consent a{color:#e6bd6b}.cal-consent-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.cal-consent button{min-height:44px;padding:10px 18px;border:1px solid #d9ae5b;border-radius:999px;background:transparent;color:#fff;font:700 15px Arial,sans-serif;cursor:pointer}.cal-consent .cal-accept{background:#d9ae5b;color:#151515}.cal-cookie-manage{position:fixed;z-index:9990;left:12px;bottom:12px;padding:8px 12px;border:1px solid rgba(217,174,91,.65);border-radius:999px;background:#171819;color:#fff;font:700 13px Arial,sans-serif;cursor:pointer;box-shadow:0 8px 25px rgba(0,0,0,.2)}
-    @media(max-width:600px){.cal-consent{left:10px;right:10px;bottom:10px;padding:17px}.cal-consent-actions{display:grid;grid-template-columns:1fr 1fr}.cal-consent button{padding-inline:10px}.cal-cookie-manage{bottom:78px}}
+    html.cal-consent-open{overflow:hidden}
+    .cal-consent{box-sizing:border-box;position:fixed;inset:0;width:min(560px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);overflow:auto;margin:auto;padding:28px;border:1px solid rgba(213,171,91,.6);border-radius:18px;background:#141516;color:#fff;box-shadow:0 18px 55px rgba(0,0,0,.4);font:500 16px/1.6 Arial,sans-serif}
+    .cal-consent:not([open]){display:none!important}.cal-consent::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(4px)}
+    .cal-consent strong{display:block;margin:0 0 12px;font-size:23px;line-height:1.3}.cal-consent p{margin:0;color:rgba(255,255,255,.82)}.cal-consent a{color:#e6bd6b;text-decoration:underline}
+    .cal-consent-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}.cal-consent button{min-height:48px;padding:12px;border:1px solid #d9ae5b;border-radius:10px;background:transparent;color:#fff;font:700 16px Arial,sans-serif;cursor:pointer}.cal-consent .cal-accept{background:#d9ae5b;color:#151515}.cal-consent :focus-visible{outline:3px solid #fff;outline-offset:3px}
+    .cal-cookie-settings{flex-basis:100%;width:100%;box-sizing:border-box;padding:16px;text-align:center}.cal-cookie-manage{position:static;display:inline-block;border:0;background:transparent;color:inherit;padding:8px;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;min-height:44px}
+    @media(max-width:600px){.cal-consent{width:calc(100% - 24px);padding:22px}.cal-consent strong{font-size:21px}}
   `;
   document.head.appendChild(style);
 
-  const banner = document.createElement('section');
+  const banner = document.createElement('dialog');
   banner.className = 'cal-consent';
-  banner.setAttribute('role', 'dialog');
+  banner.setAttribute('aria-modal', 'true');
   banner.setAttribute('aria-label', 'Analytics cookie choices');
   banner.innerHTML = '<strong>Your cookie choices</strong><p>With your consent, Google Analytics helps us measure visits and improve the website. You can accept or decline without affecting your browsing. <a href="/en/confidentialite.html">Learn more</a>.</p><div class="cal-consent-actions"><button type="button" class="cal-accept">Accept</button><button type="button" class="cal-refuse">Decline</button></div>';
-
+  banner.querySelector('p').id = 'cal-consent-description';
+  banner.setAttribute('aria-describedby', 'cal-consent-description');
   const manage = document.createElement('button');
   manage.type = 'button';
   manage.className = 'cal-cookie-manage';
   manage.textContent = 'Manage cookies';
-  manage.hidden = true;
+  const settings = document.createElement('div');
+  settings.className = 'cal-cookie-settings';
+  settings.append(manage);
+  document.body.append(banner);
+  (document.querySelector('footer') || document.body).append(settings);
 
-  const choose = (choice) => {
-    saveChoice(choice);
-    choice === 'granted' ? enableAnalytics() : disableAnalytics();
-    banner.hidden = true;
-    manage.hidden = false;
-    window.dispatchEvent(new CustomEvent('atelier-cal-consent-set', { detail: { choice } }));
+  let choice = readChoice();
+  let previousFocus = null;
+  const applyChoice = (value) => {
+    value === 'granted' ? enableAnalytics() : disableAnalytics();
+    window.dispatchEvent(new CustomEvent('atelier-cal-consent-set', { detail: { choice: value } }));
   };
-
+  const openChoices = () => {
+    if (banner.open) return;
+    previousFocus = document.activeElement;
+    document.documentElement.classList.add('cal-consent-open');
+    banner.showModal();
+    banner.querySelector('.cal-accept').focus();
+  };
+  const choose = (value) => {
+    choice = value;
+    saveChoice(value);
+    applyChoice(value);
+    banner.close();
+  };
+  banner.addEventListener('close', () => {
+    document.documentElement.classList.remove('cal-consent-open');
+    if (previousFocus?.isConnected) previousFocus.focus({preventScroll:true});
+  });
+  banner.addEventListener('cancel', (event) => {
+    if (!choice) event.preventDefault();
+  });
   banner.querySelector('.cal-accept').addEventListener('click', () => choose('granted'));
   banner.querySelector('.cal-refuse').addEventListener('click', () => choose('denied'));
-  manage.addEventListener('click', () => {
-    banner.hidden = false;
-    manage.hidden = true;
-    banner.querySelector('.cal-accept').focus();
-  });
-
-  document.body.append(banner, manage);
-  const choice = readChoice();
-  if (choice) choose(choice);
+  manage.addEventListener('click', openChoices);
+  // Reading the stored choice must not restart its six-month lifetime.
+  if (choice) applyChoice(choice);
+  // The privacy notice remains readable before making a choice.
+  else if (!/\/confidentialite(?:\.html)?\/?$/.test(location.pathname)) openChoices();
 })();

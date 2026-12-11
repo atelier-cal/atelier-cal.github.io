@@ -53,6 +53,7 @@
   const basePrice = p => p.nextPrice || p.price;
   const validQuantity = (p,n) => Number.isSafeInteger(n)&&n>=1&&(p.kind==='rollers'||n===1)&&Number.isSafeInteger(Math.round((basePrice(p)||1)*100)*n);
   const pairOffer={minimum:2,rate:0.05};
+  const pairDiscountEligible = p => p.kind==='rollers' && familyOf(p)==='bronze';
   function toggleMachine(lines,id,form){
     const p=byId[id];
     if(!p||p.kind==='rollers'||!p.forms.includes(form))throw new Error('Machine invalide');
@@ -83,13 +84,13 @@
     lines.forEach(line=>{
       const p=byId[line.id];
       if(!p || !validQuantity(p,line.quantity) || !p.forms.includes(line.form)) throw new Error('Sélection invalide');
-      if(p.kind==='rollers'&&priceAt(p,now)!==null)pricedExtraPairs+=line.quantity;
+      if(pairDiscountEligible(p)&&priceAt(p,now)!==null)pricedExtraPairs+=line.quantity;
     });
     const pairDiscountRate=pricedExtraPairs>=pairOffer.minimum?pairOffer.rate:0;
     const cents={subtotal:0,baseSubtotal:0,discount:0,machineDiscount:0,pairsDiscount:0};
     const result=lines.reduce((acc,line)=>{
       const p=byId[line.id],current=priceAt(p,now),baseCents=Math.round((basePrice(p)||0)*100),currentCents=Math.round((current||0)*100);
-      const pairDiscountCents=p.kind==='rollers'?Math.round(currentCents*pairDiscountRate):0;
+      const pairDiscountCents=pairDiscountEligible(p)?Math.round(currentCents*pairDiscountRate):0;
       const machineDiscountCents=p.kind==='rollers'?0:baseCents-currentCents;
       const netCents=currentCents-pairDiscountCents;
       if(current===null)acc.unknown++;
@@ -189,6 +190,7 @@
     $('#selected-version-image').src=version==='bronze'?'/assets/images/machine-rouleaux-bronze.webp':'/assets/images/plastique/machine-complete.png';
     $('#selected-version-image').classList.toggle('plastic-thumb',version==='plastique');
     $('#custom-frame-option').hidden=version!=='bronze';
+    $('.pairs-offer').hidden=version!=='bronze';
     renderProducts();renderBasket();show('catalogue');
   }
   function chooseMachine(p,form,button){
@@ -298,7 +300,7 @@
   function updateBasketSummary(){
     const t=quoteTotals(basket,fields.pays.value);$('#basket-total-label').textContent=totalLabel(t);$('#basket-total').textContent=basket.length?totalAmount(t):'—';
     document.querySelectorAll('.basket-item').forEach((row,i)=>{const line=t.lineItems[i],p=byId[line.id],price=row.querySelector('.basket-line-price');price.replaceChildren();if(line.discountUnit>0)price.append(el('del',money(line.baseUnit*line.quantity)+' HT','basket-base-price'));price.append(el('strong',line.amount===null?'Sur étude':(p.from?'À partir de ':'')+money(line.amount)+' HT'));if(line.pairDiscountUnit>0)price.append(el('small','−5 % sur les paires supplémentaires','basket-pair-saving'));});
-    document.querySelectorAll('[data-extra-price]').forEach(holder=>{const p=byId[holder.dataset.extraPrice],unit=priceAt(p);priceContent(p,holder,unit===null?null:(Math.round(unit*100)-Math.round(unit*100*t.pairDiscountRate))/100,t.pairDiscountRate?unit:null);});
+    document.querySelectorAll('[data-extra-price]').forEach(holder=>{const p=byId[holder.dataset.extraPrice],unit=priceAt(p),rate=pairDiscountEligible(p)?t.pairDiscountRate:0;priceContent(p,holder,unit===null?null:(Math.round(unit*100)-Math.round(unit*100*rate))/100,rate?unit:null);});
     const machines=basket.filter(l=>byId[l.id].kind!=='rollers').reduce((n,l)=>n+l.quantity,0),pairs=basket.filter(l=>byId[l.id].kind==='rollers').reduce((n,l)=>n+l.quantity,0);
     $('#basket-contents').hidden=!basket.length;$('#basket-contents').textContent=machines?'1 machine + 1 paire incluse'+(pairs?' + '+pairs+' paire'+(pairs>1?'s':'')+' supplémentaire'+(pairs>1?'s':''):''):'Choisissez votre machine · '+pairs+' paire'+(pairs>1?'s':'')+' supplémentaire'+(pairs>1?'s':'')+' conservée'+(pairs>1?'s':'');
     $('#pairs-offer-status').textContent=t.pairsDiscount>0?'✓ Remise de 5 % appliquée sur vos '+t.pricedExtraPairs+' paires supplémentaires : −'+money(t.pairsDiscount)+' HT.':t.pricedExtraPairs===1?'Ajoutez encore 1 paire supplémentaire pour bénéficier de −5 % sur les deux paires.':'−5 % dès 2 paires supplémentaires, identiques ou différentes.';

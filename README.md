@@ -38,7 +38,7 @@
 
 - The approved French configurator is available at `devis.html`, then `configurateur-devis.html?version=bronze` or `?version=plastique`. Homepage desktop/mobile quote links and main machine quote buttons use it.
 - One motorised machine with one roller pair included; compatible extra pairs can be added. Buttons say “Choisir cette machine” / “Retirer cette machine”. Keep the reviewed photographs and dimensions.
-- The current machine discounts use FETES2026 until 31 December 2026 at 23:59 Paris time. The configurator switches Pearl 2590 to 2930 EUR, standard bronze 2930 to 3260 EUR and Bee 3260 to 3860 EUR at the cutoff. Plastic remains 1790 EUR. Extra custom pair 2580 EUR; 5% off eligible extra pairs from two extra pairs. Shipping FR 75 EUR, IT/ES 150 EUR, other destinations on quotation.
+- The current machine discounts use FETES2026 until 31 December 2026 at 23:59 Paris time. The configurator switches Pearl 2590 to 2930 EUR, standard bronze 2930 to 3260 EUR and Bee 3260 to 3860 EUR at the cutoff. Plastic remains 1790 EUR. Extra custom pair 2580 EUR; 5% off eligible extra bronze pairs from two extra bronze pairs; plastic pairs stay at 300 EUR each without a quantity discount. Shipping FR 75 EUR, IT/ES 150 EUR, other destinations on quotation.
 - Live submission uses the existing free Formspree form. Send the full readable quote text with customer information, reference, date, selections, discounts, shipping and manufacturing conditions. No files or automatic client email. Customers can download the locally generated PDF and email photos separately with the reference.
 - Submission requires review and confirmation; errors retain the current data. No automatic retry. This is a quote request requiring Atelier Cal confirmation, not a binding order or electronic signature. Never publish bank details or example/customer quotes.
 - The approved end-to-end test was received in Formspree and the IONOS inbox on 10 December. Quote PDF rendering, single-machine selection, extra-pair discounts and year-end pricing were checked before publication.
@@ -46,3 +46,11 @@
 ## Plastic shapes correction — 11 December 2026
 
 - Plastic machines and extra pairs offer Pastille ronde, Hexagone, Pastille ovale, Perle and Pastille triangulaire. Rectangle is no longer offered. The product page and enquiry choices follow the same list. Bronze shapes and all prices are unchanged.
+
+## Mobile quote access and cookie choices — 11 December 2026
+
+- The French homepage has a prominent mobile quote link with a Nouveau label below its sticky header. Desktop navigation is unchanged.
+- Cookie choices open automatically as a modal on the first visit, with both acceptance and refusal available. Either choice closes the modal and restores navigation. The floating management badge is replaced by a footer button. The privacy notice remains readable before consent.
+- The choice lasts six months without resetting its timestamp on each visit. Analytics loads only after acceptance, and changing a choice updates analytics consent even if its script has already loaded. All five language scripts share this behavior.
+- The 5% extra-pair discount applies to bronze only, including custom bronze pairs. Plastic has no quantity discount in the cards, basket or generated quote. Checked: plastic machine 1790 EUR + two pairs 600 EUR + France shipping 75 EUR = 2465 EUR.
+- Mobile checks at 390 px and 320 px: readable quote access, cookie modal dismissal for both choices, retained choice on reload and no floating cookie badge.
