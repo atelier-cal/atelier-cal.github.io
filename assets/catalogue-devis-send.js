@@ -5,7 +5,7 @@
     if(q.files?.length)throw new Error('Les fichiers doivent être envoyés séparément par e-mail, en indiquant la référence du devis.');
     if(typeof text!=='string'||!text.trim())throw new Error('Le détail du devis n’a pas pu être préparé.');
     const form=new FormData();
-    const values={name:q.client.nom,email:q.client.email,telephone:q.client.telephone,entreprise:q.client.entreprise,adresse:q.client.adresse,code_postal:q.client.code_postal,ville:q.client.ville,pays:q.client.countryName,subject:'Devis web '+q.ref+' - '+q.client.nom,source:'Configurateur de devis Atelier Cal',reference:q.ref,date_devis:q.date,statut:'Demande client à vérifier avant confirmation de commande',message:text,_gotcha:''};
+    const values={name:q.client.nom,email:q.client.email,telephone:q.client.telephone,entreprise:q.client.entreprise,tva_intracommunautaire:q.client.tva||'',langue:q.language||'fr',adresse:q.client.adresse,code_postal:q.client.code_postal,ville:q.client.ville,pays:q.client.countryName,subject:'Devis web '+q.ref+' - '+q.client.nom,source:'Configurateur de devis Atelier Cal',reference:q.ref,date_devis:q.date,statut:'Demande client à vérifier avant confirmation de commande',message:text,_gotcha:''};
     Object.entries(values).forEach(([key,value])=>form.append(key,value??''));
     return form;
   }

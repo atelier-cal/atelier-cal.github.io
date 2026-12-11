@@ -536,6 +536,12 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; }
     }
+      .mobile-quote-cta { display: none; }
+    @media (max-width: 850px) {
+      .mobile-quote-cta { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; margin: 0 14px 12px; padding: 10px 12px; border-radius: 12px; background: var(--gold-bright); color: #14110b; font-size: 16px; font-weight: 800; line-height: 1.3; text-decoration: none; }
+      .mobile-quote-cta .new-label { padding: 4px 7px; border-radius: 5px; background: #14110b; color: #ffe4ab; font-size: 10px; letter-spacing: .04em; text-transform: uppercase; }
+      .mobile-quote-cta:focus-visible { outline-offset: 3px; }
+    }
   </style>
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:image:alt" content="Macchina Atelier CAL dotata di rulli in bronzo">
@@ -559,7 +565,7 @@
 <link rel="stylesheet" href="/assets/custom-offer.css?v=20261027-signature-abeille">
 <link rel="stylesheet" href="/assets/projet-sur-mesure.css?v=20261207">
   <link rel="stylesheet" href="/assets/holiday-welcome.css?v=20261211">
-  <script defer src="/assets/holiday-welcome.js?v=20261211"></script>
+  <script defer src="/assets/holiday-welcome.js?v=20261211-2"></script>
 </head>
 
 <body>
@@ -586,7 +592,7 @@
           </div>
         </details>
       </nav>
-      <a class="header-cta" href="mailto:contact@atelier-cal.fr?subject=Richiesta%20di%20preventivo%20Atelier%20CAL">Richiedi un preventivo</a>
+      <a class="header-cta" href="/it/devis.html">Componi il preventivo</a>
       <details class="mobile-nav">
         <summary aria-label="Apri il menu">☰</summary>
         <nav class="mobile-menu" aria-label="Navigazione mobile">
@@ -595,10 +601,11 @@
           <a href="/it/photos.html">Foto</a>
           <a href="/it/calculer.html">Calcolatore di redditività</a>
           <a href="/it/qui-sommes-nous.html">Chi siamo</a>
-          <a href="mailto:contact@atelier-cal.fr?subject=Richiesta%20di%20preventivo%20Atelier%20CAL">Richiedi un preventivo</a>
+          <a href="/it/devis.html">Componi il preventivo</a>
         </nav>
       </details>
     </div>
+  <a class="mobile-quote-cta" href="/it/devis.html"><span class="new-label">Novità</span><span>Componi il preventivo</span><span aria-hidden="true">→</span></a>
   </header>
 
   <main id="contenu">
@@ -777,7 +784,7 @@
               </ul>
               <div class="machine-price">
                 <p><strong>2930 €</strong> <span>IVA esclusa</span> <del>3260 € IVA esclusa</del></p>
-                <small>Macchina in bronzo con forme standard. Offerta valida fino al 25 dicembre 2026.<br>Macchina motorizzata con incisione o forma su misura: a partire da 3530 € IVA esclusa, secondo la forma. Offerta Signature Ape: 3260 € IVA esclusa. Consegna a pagamento.</small>
+                <small>Macchina in bronzo con forme standard. Offerta valida fino al 31 dicembre 2026.<br>Macchina motorizzata con incisione o forma su misura: a partire da 3530 € IVA esclusa, secondo la forma. Offerta Signature Ape: 3260 € IVA esclusa. Consegna a pagamento.</small>
                 <small class="tax-note">Prezzi IVA esclusa. L’IVA si applica secondo la normativa vigente nel paese di destinazione.</small>
               </div>
               <div class="card-actions">

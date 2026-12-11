@@ -536,6 +536,12 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; }
     }
+      .mobile-quote-cta { display: none; }
+    @media (max-width: 850px) {
+      .mobile-quote-cta { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; margin: 0 14px 12px; padding: 10px 12px; border-radius: 12px; background: var(--gold-bright); color: #14110b; font-size: 16px; font-weight: 800; line-height: 1.3; text-decoration: none; }
+      .mobile-quote-cta .new-label { padding: 4px 7px; border-radius: 5px; background: #14110b; color: #ffe4ab; font-size: 10px; letter-spacing: .04em; text-transform: uppercase; }
+      .mobile-quote-cta:focus-visible { outline-offset: 3px; }
+    }
   </style>
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:image:alt" content="Atelier CAL machine fitted with bronze rollers">
@@ -559,7 +565,7 @@
 <link rel="stylesheet" href="/assets/custom-offer.css?v=20261027-signature-abeille">
 <link rel="stylesheet" href="/assets/projet-sur-mesure.css?v=20261207">
   <link rel="stylesheet" href="/assets/holiday-welcome.css?v=20261211">
-  <script defer src="/assets/holiday-welcome.js?v=20261211"></script>
+  <script defer src="/assets/holiday-welcome.js?v=20261211-2"></script>
 </head>
 
 <body>
@@ -586,7 +592,7 @@
           </div>
         </details>
       </nav>
-      <a class="header-cta" href="mailto:contact@atelier-cal.fr?subject=Atelier%20CAL%20quote%20request">Request a quote</a>
+      <a class="header-cta" href="/en/devis.html">Build my quote</a>
       <details class="mobile-nav">
         <summary aria-label="Open menu">☰</summary>
         <nav class="mobile-menu" aria-label="Mobile navigation">
@@ -595,10 +601,11 @@
           <a href="/en/photos.html">Photos</a>
           <a href="/en/calculer.html">Profitability calculator</a>
           <a href="/en/qui-sommes-nous.html">About us</a>
-          <a href="mailto:contact@atelier-cal.fr?subject=Atelier%20CAL%20quote%20request">Request a quote</a>
+          <a href="/en/devis.html">Build my quote</a>
         </nav>
       </details>
     </div>
+  <a class="mobile-quote-cta" href="/en/devis.html"><span class="new-label">New</span><span>Build my quote</span><span aria-hidden="true">→</span></a>
   </header>
 
   <main id="contenu">
@@ -777,7 +784,7 @@
               </ul>
               <div class="machine-price">
                 <p><strong>2930 €</strong> <span>excl. VAT</span> <del>3260 € excl. VAT</del></p>
-                <small>Bronze machine with standard shapes. Offer valid until 25 December 2026.<br>Motorised machine with engraving or a custom shape: from 3530 € excl. VAT, depending on the shape. Signature Bee offer: 3260 € excl. VAT. Delivery at extra cost.</small>
+                <small>Bronze machine with standard shapes. Offer valid until 31 December 2026.<br>Motorised machine with engraving or a custom shape: from 3530 € excl. VAT, depending on the shape. Signature Bee offer: 3260 € excl. VAT. Delivery at extra cost.</small>
                 <small class="tax-note">Prices exclude VAT. VAT is subject to the rules in force in the destination country.</small>
               </div>
               <div class="card-actions">

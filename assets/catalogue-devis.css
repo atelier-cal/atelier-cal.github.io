@@ -30,3 +30,7 @@
 /* Original square roller photograph, displayed horizontally without retouching. */
 .shape-tile .shape-photo.square-roller-photo{position:relative;background:#e4e3df}
 .shape-tile .square-roller-photo>img{position:absolute;top:50%;left:50%;width:45.04%;max-width:none;height:auto;object-fit:contain;transform:translate(-50%,-50%) rotate(-90deg)}
+
+.delivery-price{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.delivery-price del{color:#c4c0b9;font-size:13px;font-weight:400}.delivery-saving{color:#e8c98b!important;font-weight:700}.quote-language{margin-left:auto;max-width:160px;background:#1a1b1b;color:#f6eee0;border:1px solid #736146;border-radius:8px;padding:8px;font:inherit;min-height:44px}.quote-table th{overflow-wrap:anywhere}
+
+.quote-language-label{margin-left:auto}.quote-language-label .sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.quote-language-label+.site-links{margin-left:0}@media(max-width:600px){.quote-language{max-width:125px;font-size:14px}.quote-table td{overflow-wrap:anywhere}}

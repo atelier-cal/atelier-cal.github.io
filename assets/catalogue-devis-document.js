@@ -6,6 +6,8 @@
   const filename=q=>'Devis-'+q.ref+'.pdf';
   const totalLabel=q=>q.totals.unknown||q.totals.shippingMissing?'Montant chiffré HT':q.totals.from?'Total HT à partir de':'Total HT';
   const notes=q=>[
+    ...(q.totals.shipping.discount?['50 % des frais de livraison offerts : '+money(q.totals.shipping.amount)+' au lieu de '+money(q.totals.shipping.baseAmount)+' HT.']:[]),
+    ...(q.client.tva?['Numéro de TVA communiqué par le client, à vérifier par Atelier Cal. Il ne valide pas automatiquement une exonération.']:[]),
     q.totals.shippingMissing?'Livraison FedEx avec assurance vol et dommages : sur devis pour cette destination, non comprise dans le montant ci-dessus.':'Livraison FedEx avec assurance vol et dommages : '+money(q.totals.shipping.amount)+' HT par commande, comprise dans le total.',
     q.client.pays==='FR'?'TVA non applicable - article 293 B du CGI. France métropolitaine.':'Prix hors taxes. TVA et taxes éventuelles selon le pays : à confirmer avec Atelier Cal.',
     ...(q.totals.from||q.totals.unknown?['Les éléments sur mesure nécessitent une étude : leur prix définitif sera confirmé séparément.']:[]),
@@ -16,9 +18,9 @@
     return [
       'PROJET DE DEVIS CLIENT - À CONFIRMER PAR ATELIER CAL',
       'Référence : '+q.ref,'Date du devis : '+date(q),
-      'Version : '+q.version,'',
+      'Version : '+(q.version==='plastique'?'Version plastique':'Version bronze'),'',
       'CLIENT',q.client.entreprise,q.client.nom,q.client.email,q.client.telephone,
-      q.client.adresse,q.client.code_postal+' '+q.client.ville,q.client.countryName,'',
+      q.client.adresse,q.client.code_postal+' '+q.client.ville,q.client.countryName,q.client.tva?'TVA / identifiant fiscal : '+q.client.tva:'','',
       'SÉLECTION',...q.lines.flatMap((l,i)=>[
         (i+1)+'. '+l.name+' - '+l.form,
         l.dimensions,...l.description,
@@ -78,11 +80,11 @@
     header();
     font(9,'bold');doc.text('VOTRE INTERLOCUTEUR',left,y);doc.text('VOS COORDONNÉES / LIVRAISON',310,y);y+=17;
     const seller=['Atelier Cal - Renaud Stevens','contact@atelier-cal.fr','06 77 84 54 35','SIRET : 897 494 407 00017'];
-    font(9);const buyer=[q.client.entreprise,q.client.nom,q.client.adresse,q.client.code_postal+' '+q.client.ville,q.client.countryName,q.client.email,q.client.telephone].filter(Boolean).flatMap(t=>doc.splitTextToSize(clean(t),245));
+    font(9);const buyer=[q.client.entreprise,q.client.nom,q.client.adresse,q.client.code_postal+' '+q.client.ville,q.client.countryName,q.client.email,q.client.telephone,q.client.tva?'TVA / identifiant fiscal : '+q.client.tva:''].filter(Boolean).flatMap(t=>doc.splitTextToSize(clean(t),245));
     doc.text(seller,left,y,{lineHeightFactor:1.5});doc.text(buyer,310,y,{lineHeightFactor:1.5});y+=Math.max(seller.length,buyer.length)*13.5+14;
     ensure(80);tableHead();
     q.lines.forEach(l=>row(l.name,[l.form,l.dimensions,...l.description,...(l.machineDiscountUnit>0?['Code '+q.promotion.code+' : -'+money(l.machineDiscountUnit)+' HT / machine']:[]),...(l.pairDiscountUnit>0?['Remise paires -5 % : -'+money(l.pairDiscountUnit)+' HT / paire']:[])],l.quantity,l.unit===null?'Sur étude':(l.from?'Dès ':'')+money(l.unit),l.amount===null?'À définir':(l.from?'Dès ':'')+money(l.amount),l.discountUnit>0?money(l.baseUnit):null));
-    row('Livraison FedEx',['Assurance vol et dommages',q.client.countryName],1,q.totals.shipping.amount===null?'Sur devis':money(q.totals.shipping.amount),q.totals.shipping.amount===null?'À définir':money(q.totals.shipping.amount));
+    row('Livraison FedEx',['Assurance vol et dommages',q.client.countryName,...(q.totals.shipping.discount?['50 % des frais de livraison offerts']:[])],1,q.totals.shipping.amount===null?'Sur devis':money(q.totals.shipping.amount),q.totals.shipping.amount===null?'À définir':money(q.totals.shipping.amount),q.totals.shipping.discount?money(q.totals.shipping.baseAmount):null);
     ensure(q.promotion?105:65);
     if(q.totals.discount>0){
       paragraph('Prix de base du matériel chiffré HT : '+money(q.totals.baseSubtotal),9);

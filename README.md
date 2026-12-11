@@ -36,9 +36,9 @@
 
 ## Approved quote configurator — 11 December 2026
 
-- The approved French configurator is available at `devis.html`, then `configurateur-devis.html?version=bronze` or `?version=plastique`. Homepage desktop/mobile quote links and main machine quote buttons use it.
+- The approved configurator is available in French, English, Italian, Spanish and German at `devis.html`, then `configurateur-devis.html?version=bronze` or `?version=plastique`. Homepage desktop/mobile quote links and main machine quote buttons use it.
 - One motorised machine with one roller pair included; compatible extra pairs can be added. Buttons say “Choisir cette machine” / “Retirer cette machine”. Keep the reviewed photographs and dimensions.
-- The current machine discounts use FETES2026 until 31 December 2026 at 23:59 Paris time. The configurator switches Pearl 2590 to 2930 EUR, standard bronze 2930 to 3260 EUR and Bee 3260 to 3860 EUR at the cutoff. Plastic remains 1790 EUR. Extra custom pair 2580 EUR; 5% off eligible extra bronze pairs from two extra bronze pairs; plastic pairs stay at 300 EUR each without a quantity discount. Shipping FR 75 EUR, IT/ES 150 EUR, other destinations on quotation.
+- The current machine discounts use FETES2026 until 31 December 2026 at 23:59 Paris time. The configurator switches Pearl 2590 to 2930 EUR, standard bronze 2930 to 3260 EUR and Bee 3260 to 3860 EUR at the cutoff. Plastic remains 1790 EUR. Extra custom pair 2580 EUR; 5% off eligible extra bronze pairs from two extra bronze pairs; plastic pairs stay at 300 EUR each without a quantity discount. FedEx shipping includes theft and damage insurance: mainland France 75 EUR instead of 150 EUR (50% covered) during FETES2026, then 150 EUR. All foreign destinations are 150 EUR per order. Do not invent a foreign reference price or percentage discount.
 - Live submission uses the existing free Formspree form. Send the full readable quote text with customer information, reference, date, selections, discounts, shipping and manufacturing conditions. No files or automatic client email. Customers can download the locally generated PDF and email photos separately with the reference.
 - Submission requires review and confirmation; errors retain the current data. No automatic retry. This is a quote request requiring Atelier Cal confirmation, not a binding order or electronic signature. Never publish bank details or example/customer quotes.
 - The approved end-to-end test was received in Formspree and the IONOS inbox on 10 December. Quote PDF rendering, single-machine selection, extra-pair discounts and year-end pricing were checked before publication.
@@ -49,7 +49,7 @@
 
 ## Mobile quote access and cookie choices — 11 December 2026
 
-- The French homepage has a prominent mobile quote link with a Nouveau label below its sticky header. Desktop navigation is unchanged.
+- All five homepages have a prominent mobile quote link with a translated New label below the sticky header. Desktop quote links also lead to the localised configurator.
 - Cookie choices open automatically as a modal on the first visit, with both acceptance and refusal available. Either choice closes the modal and restores navigation. The floating management badge is replaced by a footer button. The privacy notice remains readable before consent.
 - The choice lasts six months without resetting its timestamp on each visit. Analytics loads only after acceptance, and changing a choice updates analytics consent even if its script has already loaded. All five language scripts share this behavior.
 - The 5% extra-pair discount applies to bronze only, including custom bronze pairs. Plastic has no quantity discount in the cards, basket or generated quote. Checked: plastic machine 1790 EUR + two pairs 600 EUR + France shipping 75 EUR = 2465 EUR.
@@ -64,4 +64,13 @@
 
 - All five homepages show a festive welcome dialog, after the cookie choice, until 31 December 2026 at 23:59 Paris time. The campaign has a fixed cutoff at 2027-01-01T00:00:00+01:00.
 - The dialog links to the online quote builder and the business email, and can be dismissed with OK, the close button or Escape. Dismissal is remembered for the tab session across languages; there is no repeat popup during navigation.
-- The foreign-language versions identify the quote builder as French. Existing machine prices and offer conditions are unchanged.
+- Each language version links to its localised quote builder. The builder, preview, PDF and submission messages are translated together.
+
+
+## Localised quotes and shipping — 11 December 2026
+
+- Regenerate EN, IT, ES and DE pages and scripts with `python tools/build-quote-locales.py` after editing the shared French quote files or `tools/quote-translations.tsv`. Do not edit the generated assets directly. Shared calculation logic keeps prices and discounts consistent across all five languages.
+- Keep prices ungrouped in every language and use a decimal comma. Dates follow the selected language and Paris time.
+- A language selector is available throughout the quote builder. Changing language with a selection prompts the customer before restarting the quote in the new language.
+- Foreign customers may provide an EU VAT number or tax identifier if they have one. It is included in the quote preview, PDF, readable submission and Formspree fields, together with the quote language. It does not automatically grant a VAT exemption; Atelier Cal checks the tax treatment before confirming the quote.
+- Verified all five pricing engines, every available shape and matching extra pair, bronze-only extra-pair discount, shipping before/after the year-end cutoff, translated PDF generation and submission payloads without sending test emails. Mobile German quote flow and French shipping display checked in-browser; all five PDFs visually checked.

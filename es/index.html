@@ -536,6 +536,12 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; }
     }
+      .mobile-quote-cta { display: none; }
+    @media (max-width: 850px) {
+      .mobile-quote-cta { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; margin: 0 14px 12px; padding: 10px 12px; border-radius: 12px; background: var(--gold-bright); color: #14110b; font-size: 16px; font-weight: 800; line-height: 1.3; text-decoration: none; }
+      .mobile-quote-cta .new-label { padding: 4px 7px; border-radius: 5px; background: #14110b; color: #ffe4ab; font-size: 10px; letter-spacing: .04em; text-transform: uppercase; }
+      .mobile-quote-cta:focus-visible { outline-offset: 3px; }
+    }
   </style>
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:image:alt" content="Máquina Atelier CAL equipada con rodillos de bronce">
@@ -559,7 +565,7 @@
 <link rel="stylesheet" href="/assets/custom-offer.css?v=20261027-signature-abeille">
 <link rel="stylesheet" href="/assets/projet-sur-mesure.css?v=20261207">
   <link rel="stylesheet" href="/assets/holiday-welcome.css?v=20261211">
-  <script defer src="/assets/holiday-welcome.js?v=20261211"></script>
+  <script defer src="/assets/holiday-welcome.js?v=20261211-2"></script>
 </head>
 
 <body>
@@ -586,7 +592,7 @@
           </div>
         </details>
       </nav>
-      <a class="header-cta" href="mailto:contact@atelier-cal.fr?subject=Solicitud%20de%20presupuesto%20Atelier%20CAL">Solicitar un presupuesto</a>
+      <a class="header-cta" href="/es/devis.html">Preparar mi presupuesto</a>
       <details class="mobile-nav">
         <summary aria-label="Abrir el menú">☰</summary>
         <nav class="mobile-menu" aria-label="Navegación móvil">
@@ -595,10 +601,11 @@
           <a href="/es/photos.html">Fotos</a>
           <a href="/es/calculer.html">Calculadora de rentabilidad</a>
           <a href="/es/qui-sommes-nous.html">Quiénes somos</a>
-          <a href="mailto:contact@atelier-cal.fr?subject=Solicitud%20de%20presupuesto%20Atelier%20CAL">Solicitar un presupuesto</a>
+          <a href="/es/devis.html">Preparar mi presupuesto</a>
         </nav>
       </details>
     </div>
+  <a class="mobile-quote-cta" href="/es/devis.html"><span class="new-label">Nuevo</span><span>Preparar mi presupuesto</span><span aria-hidden="true">→</span></a>
   </header>
 
   <main id="contenu">
@@ -777,7 +784,7 @@
               </ul>
               <div class="machine-price">
                 <p><strong>2930 €</strong> <span>sin IVA</span> <del>3260 € sin IVA</del></p>
-                <small>Máquina de bronce con formas estándar. Oferta hasta el 25 de diciembre de 2026.<br>Máquina motorizada con grabado o forma a medida: desde 3530 € sin IVA, según la forma. Oferta Signature Abeja: 3260 € sin IVA. Entrega con coste adicional.</small>
+                <small>Máquina de bronce con formas estándar. Oferta hasta el 31 de diciembre de 2026.<br>Máquina motorizada con grabado o forma a medida: desde 3530 € sin IVA, según la forma. Oferta Signature Abeja: 3260 € sin IVA. Entrega con coste adicional.</small>
                 <small class="tax-note">Precios sin IVA. El IVA se aplica según la normativa vigente en el país de destino.</small>
               </div>
               <div class="card-actions">

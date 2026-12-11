@@ -47,7 +47,7 @@
   function shapeDimensions(p,form){
     if(familyOf(p)!=='bronze')return '';
     if(form.startsWith('Œuf'))return 'Hauteur 15 mm · Diamètre maximal 9,5 mm';
-    return {'Cœur':'19 × 17 mm · Épaisseur 9,5 mm',Pastille:'20 × 12 mm · Épaisseur 10 mm',Hexagone:'Diamètre extérieur 18 mm','Carré environ 18 mm':'Côté environ 18 mm','Carré environ 27 mm':'Côté environ 27 mm','Pastille ovale':'23 × 18 mm · Épaisseur 9,5 mm'}[form]||'';
+    return {'Cœur':'19 × 17 mm · Épaisseur 9,5 mm','Pastille':'20 × 12 mm · Épaisseur 10 mm','Hexagone':'Diamètre extérieur 18 mm','Carré environ 18 mm':'Côté environ 18 mm','Carré environ 27 mm':'Côté environ 27 mm','Pastille ovale':'23 × 18 mm · Épaisseur 9,5 mm'}[form]||'';
   }
   const familyProducts = version => ['bronze','plastique'].includes(version)?products.filter(p=>familyOf(p)===version):[];
   const priceAt = (p,now=new Date()) => now.getTime() >= cutoff && p.nextPrice ? p.nextPrice : p.price;
@@ -109,8 +109,9 @@
     return {...result,...Object.fromEntries(Object.entries(cents).map(([key,value])=>[key,value/100]))};
   }
   function quoteTotals(lines,country,now=new Date()){
-    const material=calculate(lines,now), rates={FR:75,IT:150,ES:150};
-    const shipping={country,amount:lines.length?(rates[country]??null):0,carrier:'FedEx',insurance:'Vol et dommages'};
+    const material=calculate(lines,now), known=['FR','BE','CH','LU','DE','IT','ES','GB','OTHER'].includes(country);
+    const discounted=country==='FR'&&promotionActive(now);
+    const shipping={country,amount:lines.length?(known?(discounted?75:150):null):0,baseAmount:known?150:null,discount:lines.length&&discounted?75:0,carrier:'FedEx',insurance:'Vol et dommages'};
     return {...material,shipping,shippingMissing:lines.length>0&&shipping.amount===null,total:material.subtotal+(shipping.amount??0)};
   }
   // The same small pricing function is exercised by local checks.
@@ -124,7 +125,7 @@
   let currentVersion=null;
   const familyDrafts={bronze:[],plastique:[]};
   const ref='CAL-'+new Date().toISOString().slice(0,10).replaceAll('-','')+'-'+crypto.randomUUID().slice(0,6).toUpperCase();
-  const fields={nom:$('#client-nom'),entreprise:$('#client-entreprise'),email:$('#client-email'),telephone:$('#client-telephone'),pays:$('#client-pays'),autre_pays:$('#other-country'),adresse:$('#client-adresse'),code_postal:$('#client-cp'),ville:$('#client-ville'),commentaire:$('#client-message')};
+  const fields={nom:$('#client-nom'),entreprise:$('#client-entreprise'),email:$('#client-email'),telephone:$('#client-telephone'),pays:$('#client-pays'),autre_pays:$('#other-country'),adresse:$('#client-adresse'),code_postal:$('#client-cp'),ville:$('#client-ville'),commentaire:$('#client-message'),tva:$('#client-tva')};
   const unitLabel=p=>p.price===null?'Sur étude':(p.from?'À partir de ':'')+money(priceAt(p))+' HT';
   const totalLabel=t=>t.unknown||t.shippingMissing?(t.from?'Minimum chiffré HT':'Montant chiffré HT'):t.from?'Total HT à partir de':'Total HT';
   const totalAmount=t=>t.total?money(t.total):'Sur étude';
@@ -165,7 +166,8 @@
   function renderDelivery(t,holder){
     holder.replaceChildren();holder.hidden=!basket.length;if(holder.hidden)return;
     const material=el('div');material.append(el('span',t.from||t.unknown?'Matériel chiffré HT':'Matériel HT'),el('strong',t.subtotal?(t.from?'Dès ':'')+money(t.subtotal):'Sur étude'));
-    const shipping=el('div');shipping.append(el('span','Livraison FedEx HT'),el('strong',t.shipping.amount===null?'Sur devis':money(t.shipping.amount)));holder.append(material,shipping);
+    const shipping=el('div'), price=el('strong',undefined,'delivery-price');if(t.shipping.discount)price.append(el('del',money(t.shipping.baseAmount)),el('span',money(t.shipping.amount)));else price.textContent=t.shipping.amount===null?'Sur devis':money(t.shipping.amount);shipping.append(el('span','Livraison FedEx HT'),price);holder.append(material,shipping);
+    if(t.shipping.discount)holder.append(el('p','50 % des frais de livraison offerts · France métropolitaine','delivery-saving'));
     holder.append(el('p','Assurance vol et dommages · '+fields.pays.selectedOptions[0].textContent,'delivery-caption'));
   }
   function invalidate(){review=null;$('#confirm-quote').checked=false;$('#send-quote').disabled=true;$('#send-quote').textContent='Envoyer ma demande à Atelier Cal';$('#send-result').textContent='';}
@@ -226,7 +228,7 @@
       selectPhoto(false);controls.append(roller,candy);gallery.append(box,controls);return gallery;
     }
     if(currentVersion==='plastique'){
-      const candy={ 'Pastille ronde':['/modele-pastille.webp','306.81818%','-17.04545%','-34.09091%'],Hexagone:['/modèle-hexagone.webp','308.57143%','-18.57143%','-28.57143%'],'Pastille ovale':['/modele-pastille-ovale.webp','317.64706%','-17.05882%','-41.17647%'],Perle:['/modele-perle.webp','400%','-61.11111%','-57.40741%']}[form];
+      const candy={ 'Pastille ronde':['/modele-pastille.webp','306.81818%','-17.04545%','-34.09091%'],'Hexagone':['/modèle-hexagone.webp','308.57143%','-18.57143%','-28.57143%'],'Pastille ovale':['/modele-pastille-ovale.webp','317.64706%','-17.05882%','-41.17647%'],'Perle':['/modele-perle.webp','400%','-61.11111%','-57.40741%']}[form];
       if(candy){const crop=el('div',undefined,'candy-crop'),img=el('img');img.src=candy[0];img.alt=form;img.loading='lazy';[img.style.width,img.style.left,img.style.top]=candy.slice(1);crop.append(img);box.append(crop);return box;}
     }else{
       src=form==='Pastille'?'/photos/rouleauxpastille.webp':form==='Hexagone'?'/assets/images/rouleaux/rouleau-bronze-hexagone-photo.webp':form.startsWith('Carré')?'/assets/images/rouleaux/rouleau-bronze-carre-marbre.jpeg':form==='Pastille ovale'?'/assets/images/rouleaux/rouleau-bronze-pastille-ovale-photo.jpeg':form.startsWith('Œuf')?'/assets/images/rouleaux/rouleau-bronze-oeuf-15x9-5-photo.jpeg':form==='Signature Feuille'?'/assets/images/rouleaux/rouleau-bronze-feuille.webp':p.image;
@@ -234,6 +236,7 @@
     if(src){const img=el('img');img.src=src;img.alt=form;img.loading='lazy';if(form==='Pastille ovale')box.classList.add('rotate-roller');if(form.startsWith('Carré')){box.classList.add('square-roller-photo');img.width=908;img.height=2016;}box.append(img);}else{box.append(el('span','Forme essentielle'),el('strong',form));box.classList.add('shape-text-visual');}
     return box;
   }
+  const pairLabel=n=>n===1?'paire supplémentaire':'paires supplémentaires';
   function updateShapeSelection(){
     const included=basket.find(line=>byId[line.id].kind!=='rollers');
     document.querySelectorAll('[data-choose-machine]').forEach(button=>{
@@ -245,7 +248,7 @@
     document.querySelectorAll('[data-add]').forEach(button=>button.disabled=!included);
     document.querySelectorAll('[data-extra-status]').forEach(status=>{
       const line=basket.find(line=>line.id===status.dataset.extraStatus&&line.form===status.dataset.form);
-      status.hidden=!line;status.textContent=line?line.quantity+' paire'+(line.quantity>1?'s':'')+' supplémentaire'+(line.quantity>1?'s':'')+' au panier':'';
+      status.hidden=!line;status.textContent=line?line.quantity+' '+pairLabel(line.quantity)+' au panier':'';
     });
     $('#extras-help').hidden=!!included;
     $('#choose-custom-frame').classList.toggle('chosen',included?.id==='frame');
@@ -279,7 +282,7 @@
           const count=Number(quantity.value);quantity.setCustomValidity(validQuantity(product,count)?'':'Indiquez un nombre entier de paires supérieur à zéro.');if(!quantity.reportValidity())return;
           if(!basket.some(line=>byId[line.id].kind!=='rollers'))return;
           try{basket=withExtraPair(basket,extra.id,extra.form,count);}catch{quantity.setCustomValidity('Quantité trop élevée.');quantity.reportValidity();return;}
-          invalidate();renderBasket();$('#selection-feedback').textContent=count+' paire'+(count>1?'s':'')+' supplémentaire'+(count>1?'s':'')+' ajoutée'+(count>1?'s':'')+' : '+form+'.';
+          invalidate();renderBasket();$('#selection-feedback').textContent='Ajout au panier : '+count+' '+pairLabel(count)+' · '+form+'.';
           add.textContent='Ajouté ✓';setTimeout(()=>add.textContent='+ Ajouter la paire',1400);
         });
         controls.append(add);extraBlock.append(controls);const status=el('p',undefined,'tile-extra-status');status.dataset.extraStatus=extra.id;status.dataset.form=extra.form;status.hidden=true;extraBlock.append(status);body.append(extraBlock);
@@ -319,7 +322,7 @@
     document.querySelectorAll('.basket-item').forEach((row,i)=>{const line=t.lineItems[i],p=byId[line.id],price=row.querySelector('.basket-line-price');price.replaceChildren();if(line.discountUnit>0)price.append(el('del',money(line.baseUnit*line.quantity)+' HT','basket-base-price'));price.append(el('strong',line.amount===null?'Sur étude':(p.from?'À partir de ':'')+money(line.amount)+' HT'));if(line.pairDiscountUnit>0)price.append(el('small','−5 % sur les paires supplémentaires','basket-pair-saving'));});
     document.querySelectorAll('[data-extra-price]').forEach(holder=>{const p=byId[holder.dataset.extraPrice],unit=priceAt(p),rate=pairDiscountEligible(p)?t.pairDiscountRate:0;priceContent(p,holder,unit===null?null:(Math.round(unit*100)-Math.round(unit*100*rate))/100,rate?unit:null);});
     const machines=basket.filter(l=>byId[l.id].kind!=='rollers').reduce((n,l)=>n+l.quantity,0),pairs=basket.filter(l=>byId[l.id].kind==='rollers').reduce((n,l)=>n+l.quantity,0);
-    $('#basket-contents').hidden=!basket.length;$('#basket-contents').textContent=machines?'1 machine + 1 paire incluse'+(pairs?' + '+pairs+' paire'+(pairs>1?'s':'')+' supplémentaire'+(pairs>1?'s':''):''):'Choisissez votre machine · '+pairs+' paire'+(pairs>1?'s':'')+' supplémentaire'+(pairs>1?'s':'')+' conservée'+(pairs>1?'s':'');
+    $('#basket-contents').hidden=!basket.length;$('#basket-contents').textContent=machines?'1 machine + 1 paire incluse'+(pairs?' + '+pairs+' '+pairLabel(pairs):''):'Choisissez votre machine · '+pairs+' '+pairLabel(pairs);
     $('#pairs-offer-status').textContent=t.pairsDiscount>0?'✓ Remise de 5 % appliquée sur vos '+t.pricedExtraPairs+' paires supplémentaires : −'+money(t.pairsDiscount)+' HT.':t.pricedExtraPairs===1?'Ajoutez encore 1 paire supplémentaire pour bénéficier de −5 % sur les deux paires.':'−5 % dès 2 paires supplémentaires, identiques ou différentes.';
     renderPromotion(t,$('#basket-promo'));renderDetailsSummary(t);updateCountdowns();
     renderDelivery(t,$('#basket-delivery'));$('#basket-destination').hidden=!basket.length;
@@ -329,22 +332,25 @@
   function countryChanged(){
     $('#basket-country').value=fields.pays.value;
     const fr=fields.pays.value==='FR';const other=fields.pays.value==='OTHER';$('#other-country-field').hidden=!other;fields.autre_pays.required=other;
+    $('#client-vat-field').hidden=fr;fields.tva.disabled=fr;
+    $('#client-vat-label').textContent=['BE','LU','DE','IT','ES'].includes(fields.pays.value)?'Numéro de TVA intracommunautaire (si disponible)':'Numéro de TVA / identifiant fiscal (si disponible)';
     fields.telephone.pattern=fr?'\\+33\\s?[67](?:\\s?[0-9]){8}':'\\+[1-9](?:[0-9 .()-]){6,24}';
     fields.telephone.title=fr?'Numéro mobile au format +33 6 ou +33 7, suivi de 8 chiffres.':'Numéro international commençant par + et l’indicatif du pays.';
     fields.telephone.placeholder=fr?'+33 6 77 84 54 35':'+…';$('#telephone-help').textContent=fr?'Exemple : +33 6 77 84 54 35. Mobile français en +33 6 ou +33 7.':'Indiquez le numéro avec son indicatif international.';
   }
   function data(){
     const d=Object.fromEntries(Object.entries(fields).map(([k,input])=>[k,input.value.trim()]));
+    d.tva=d.pays==='FR'?'':d.tva.toUpperCase().replace(/\s/g,'');
     d.countryName=d.pays==='OTHER'?d.autre_pays:fields.pays.selectedOptions[0].textContent;return d;
   }
   function buildReview(){
     const now=new Date(), client=data(), totals=quoteTotals(basket,client.pays,now);
-    review={ref,date:now.toISOString(),version:currentVersion,client,lines:totals.lineItems.map(l=>({...l,kind:byId[l.id].kind||'machine',name:byId[l.id].name,dimensions:shapeDimensions(byId[l.id],l.form),description:quoteDescription(byId[l.id],l.form),from:!!byId[l.id].from})),manufacturing:{...manufacturing},totals,promotion:totals.machineDiscount>0?{...promotion,discount:totals.machineDiscount}:null,pairOffer:totals.pairsDiscount>0?{...pairOffer,quantity:totals.pricedExtraPairs,discount:totals.pairsDiscount}:null,files:[],confirmed:false};
+    review={ref,date:now.toISOString(),language:document.documentElement.lang,version:currentVersion,client,lines:totals.lineItems.map(l=>({...l,kind:byId[l.id].kind||'machine',name:byId[l.id].name,dimensions:shapeDimensions(byId[l.id],l.form),description:quoteDescription(byId[l.id],l.form),from:!!byId[l.id].from})),manufacturing:{...manufacturing},totals,promotion:totals.machineDiscount>0?{...promotion,discount:totals.machineDiscount}:null,pairOffer:totals.pairsDiscount>0?{...pairOffer,quantity:totals.pricedExtraPairs,discount:totals.pairsDiscount}:null,files:[],confirmed:false};
     const paper=$('#quote-paper');paper.replaceChildren();
     const header=el('div',undefined,'paper-header');const brand=el('div');brand.append(el('div','ATELIER CAL','paper-brand'),el('p','Bâtis à cylindres & rouleaux de confiserie'));
     const label=el('div',undefined,'paper-label');label.append(el('span','PROJET DE DEVIS · À CONFIRMER','paper-status'),el('div','Référence : '+ref),el('div','Date du devis : '+new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris'}).format(now)));header.append(brand,label);paper.append(header);
     const parties=el('div',undefined,'paper-parties');const seller=el('div');seller.append(el('h3','Votre interlocuteur'),el('p','Atelier Cal · Renaud Stevens\ncontact@atelier-cal.fr\n06 77 84 54 35\nSIRET : 897 494 407 00017'));
-    const buyer=el('div');buyer.append(el('h3','Vos coordonnées / livraison'),el('p',[client.entreprise,client.nom,client.adresse,client.code_postal+' '+client.ville,client.countryName,client.email,client.telephone].filter(Boolean).join('\n')));parties.append(seller,buyer);paper.append(parties);
+    const buyer=el('div');buyer.append(el('h3','Vos coordonnées / livraison'),el('p',[client.entreprise,client.nom,client.adresse,client.code_postal+' '+client.ville,client.countryName,client.email,client.telephone,client.tva?'TVA / identifiant fiscal : '+client.tva:''].filter(Boolean).join('\n')));parties.append(seller,buyer);paper.append(parties);
     const table=el('table',undefined,'quote-table'), head=el('thead'), tr=el('tr');['Désignation','Qté','Prix unitaire HT','Montant HT'].forEach(t=>tr.append(el('th',t)));head.append(tr);table.append(head);const tbody=el('tbody');
     review.lines.forEach(l=>{
       const row=el('tr'), designation=el('td');designation.append(el('strong',l.name),el('small',l.form));const dimensions=shapeDimensions(byId[l.id],l.form);if(dimensions)designation.append(el('small',dimensions));l.description.forEach(text=>designation.append(el('small',text)));
@@ -355,13 +361,15 @@
       row.append(designation,el('td',String(l.quantity)),unit,el('td',l.amount===null?'À définir':(l.from?'Dès ':'')+money(l.amount)));tbody.append(row);
     });
     const delivery=el('tr'), deliveryName=el('td');deliveryName.append(el('strong','Livraison FedEx'),el('small','Assurance vol et dommages · '+client.countryName));
-    delivery.append(deliveryName,el('td','1'),el('td',totals.shipping.amount===null?'Sur devis':money(totals.shipping.amount)),el('td',totals.shipping.amount===null?'À définir':money(totals.shipping.amount)));tbody.append(delivery);
+    const deliveryUnit=el('td');if(totals.shipping.discount){deliveryName.append(el('small','50 % des frais de livraison offerts'));deliveryUnit.append(el('del',money(totals.shipping.baseAmount),'quote-base-price'));}deliveryUnit.append(el('span',totals.shipping.amount===null?'Sur devis':money(totals.shipping.amount)));
+    delivery.append(deliveryName,el('td','1'),deliveryUnit,el('td',totals.shipping.amount===null?'À définir':money(totals.shipping.amount)));tbody.append(delivery);
     tbody.querySelectorAll('tr').forEach(row=>Array.from(row.cells).forEach((cell,i)=>cell.dataset.columnLabel=['Désignation','Quantité','Prix unitaire HT','Montant HT'][i]));
     table.append(tbody);paper.append(table);
     if(totals.discount>0){const offer=el('div',undefined,'paper-promo');renderPromotion(totals,offer,false);paper.append(offer);}
     const total=el('div',undefined,'paper-total');total.append(el('span',totalLabel(totals)),el('strong',totalAmount(totals)));paper.append(total);
     const production=el('section',undefined,'paper-manufacturing');production.append(el('h3','Fabrication sur commande'),el('p',manufacturing.leadTime,'manufacturing-lead'),el('p',manufacturing.start),el('p',manufacturing.delayNotice));paper.append(production);
     const notes=el('div',undefined,'paper-notes');notes.append(el('p',totals.shippingMissing?'Livraison FedEx avec assurance vol et dommages : sur devis pour cette destination, non comprise dans le montant ci-dessus.':'Livraison FedEx avec assurance vol et dommages : '+money(totals.shipping.amount)+' HT par commande, comprise dans le total.'));
+    if(client.tva)notes.append(el('p','Numéro de TVA communiqué par le client, à vérifier par Atelier Cal. Il ne valide pas automatiquement une exonération.'));
     if(client.pays==='FR')notes.append(el('p','TVA non applicable - article 293 B du CGI. France métropolitaine.'));else notes.append(el('p','Prix hors taxes. TVA et taxes éventuelles selon le pays : à confirmer avec Atelier Cal.'));
     if(totals.from||totals.unknown)notes.append(el('p','Les éléments sur mesure nécessitent une étude : leur prix définitif sera confirmé séparément.'));
     notes.append(el('p','Conditions de vente et montant définitif confirmés par Atelier Cal avant commande. Paiement par virement après confirmation ; modalités et RIB transmis avec les instructions de paiement.'));paper.append(notes);
@@ -428,6 +436,12 @@
     if(expired&&hadDiscount){$('#pricing-update').hidden=false;$('#pricing-update').textContent='Le code FETES2026 a expiré. Les prix et le total ont été actualisés. Vérifiez votre devis avant de le valider.';}
     return true;
   }
+  $('#quote-language').addEventListener('change',event=>{
+    if(basket.length&&!window.confirm('Changer de langue recommence le devis. Continuer ?')){event.target.value=document.documentElement.lang;return;}
+    const lang=event.target.value,prefix=lang==='fr'?'/':'/'+lang+'/';
+    location.href=prefix+(currentVersion?'configurateur-devis.html?version='+currentVersion:'devis.html');
+  });
+  const defaultCountry=document.documentElement.dataset.quoteCountry;if(defaultCountry)fields.pays.value=defaultCountry;
   $('#basket-country').replaceChildren(...Array.from(fields.pays.options).map(option=>option.cloneNode(true)));
   document.querySelectorAll('[data-family-price]').forEach(holder=>holder.textContent=money(priceAt(byId[holder.dataset.familyPrice])));
   countryChanged();renderBasket();openVersion(new URLSearchParams(location.search).get('version'),false);
