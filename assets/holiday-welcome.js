@@ -54,12 +54,13 @@
     if (dialog.open) dialog.close();
     dialog.remove();
   };
-  const open = () => {
+  const showWelcome = (delayElapsed = false) => {
     if (Date.now() >= end) { checkExpiry(); return; }
     if (shown || seen()) return;
-    // Let visitors finish any cookie choice before opening a second modal.
+    // Give visitors 4.5 seconds on the homepage after any cookie choice.
     const blockingDialog = document.querySelector('dialog[open]');
-    if (blockingDialog) { blockingDialog.addEventListener('close', open, {once:true}); return; }
+    if (blockingDialog) { blockingDialog.addEventListener('close', () => showWelcome(), {once:true}); return; }
+    if (!delayElapsed) { setTimeout(() => showWelcome(true), 4500); return; }
     shown = true;
     previousFocus = document.activeElement;
     dialog.showModal();
@@ -69,5 +70,5 @@
   };
   document.addEventListener('visibilitychange', checkExpiry);
   window.addEventListener('pageshow', checkExpiry);
-  open();
+  showWelcome();
 })();

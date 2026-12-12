@@ -228,6 +228,10 @@
       roller.addEventListener('click',()=>selectPhoto(false));candy.addEventListener('click',()=>selectPhoto(true));
       selectPhoto(false);controls.append(roller,candy);gallery.append(box,controls);return gallery;
     }
+    if(form==="Mi motivo / logotipo"){
+      const img=el('img');img.src='/assets/images/rouleaux/du-motif-au-bonbon.webp';img.alt=form;img.loading='lazy';
+      box.classList.add('custom-design-photo');box.append(img);return box;
+    }
     if(currentVersion==='plastique'){
       const candy={ "Pastilla redonda":['/modele-pastille.webp','306.81818%','-17.04545%','-34.09091%'],"Hexágono":['/modèle-hexagone.webp','308.57143%','-18.57143%','-28.57143%'],"Pastilla ovalada":['/modele-pastille-ovale.webp','317.64706%','-17.05882%','-41.17647%'],"Perla":['/modele-perle.webp','400%','-61.11111%','-57.40741%']}[form];
       if(candy){const crop=el('div',undefined,'candy-crop'),img=el('img');img.src=candy[0];img.alt=form;img.loading='lazy';[img.style.width,img.style.left,img.style.top]=candy.slice(1);crop.append(img);box.append(crop);return box;}
