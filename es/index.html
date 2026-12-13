@@ -86,6 +86,7 @@
     .brand { display: inline-flex; align-items: center; flex: 0 0 auto; text-decoration: none; }
     .brand img { width: 112px; height: 74px; object-fit: contain; object-position: left center; }
     .desktop-nav { display: flex; align-items: center; gap: 24px; }
+    .header-actions { display: flex; align-items: center; gap: 14px; flex: 0 0 auto; }
     .desktop-nav > a,
     .language summary {
       color: rgba(255, 255, 255, .78);
@@ -98,11 +99,24 @@
     .desktop-nav > a:focus-visible,
     .language summary:hover { color: #fff; }
     .language { position: relative; }
-    .language summary { cursor: pointer; list-style: none; }
+    .language summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 8px 11px;
+      border: 1px solid var(--gold-bright);
+      border-radius: 10px;
+      background: rgba(213,173,101,.08);
+      color: #fff;
+      cursor: pointer;
+      list-style: none;
+    }
+    .language img { width: 24px; height: 16px; flex: 0 0 auto; border-radius: 2px; }
     .language summary::-webkit-details-marker { display: none; }
     .language-menu {
       position: absolute;
-      top: calc(100% + 16px);
+      top: calc(100% + 10px);
       right: 0;
       width: 172px;
       padding: 8px;
@@ -112,14 +126,17 @@
       box-shadow: 0 18px 45px rgba(0,0,0,.32);
     }
     .language-menu a {
-      display: block;
+      display: flex;
+      align-items: center;
+      gap: 10px;
       padding: 9px 10px;
       border-radius: 8px;
       color: rgba(255,255,255,.8);
       text-decoration: none;
       font-size: .88rem;
     }
-    .language-menu a:hover { background: rgba(255,255,255,.08); color: #fff; }
+    .language-menu a:hover,
+    .language-menu a[aria-current="page"] { background: rgba(255,255,255,.08); color: #fff; }
     .header-cta,
     .btn {
       display: inline-flex;
@@ -566,47 +583,54 @@
 <link rel="stylesheet" href="/assets/projet-sur-mesure.css?v=20261207">
   <link rel="stylesheet" href="/assets/holiday-welcome.css?v=20261211">
   <script defer src="/assets/holiday-welcome.js?v=20261212"></script>
+<link rel="stylesheet" href="/assets/plastique.css?v=20261206">
+<link rel="stylesheet" href="/assets/product-languages.css?v=20261213">
 </head>
 
 <body>
   <a class="skip-link" href="#contenu">Ir al contenido</a>
   <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand" href="/es/index.html" aria-label="Atelier CAL — Inicio">
-        <img src="/logo-atelier-cal.png" alt="Atelier CAL" width="112" height="74">
-      </a>
-      <nav class="desktop-nav" aria-label="Navegación principal">
-        <a href="#machines">Las máquinas</a>
-        <a href="/es/modeles.html">Los rodillos</a>
-        <a href="/es/photos.html">Fotos</a>
-        <a href="/es/calculer.html">Rentabilidad</a>
-        <a href="/es/qui-sommes-nous.html">Acerca de</a>
-        <details class="language">
-          <summary aria-label="Cambiar idioma">ES  ▾</summary>
-          <div class="language-menu">
-            <a href="/">🇫🇷  Français</a>
-            <a href="/de/index.html">🇩🇪  Deutsch</a>
-            <a href="/es/index.html">🇪🇸  Español</a>
-            <a href="/it/index.html">🇮🇹  Italiano</a>
-            <a href="/en/index.html">🇬🇧  English</a>
-          </div>
-        </details>
-      </nav>
-      <a class="header-cta" href="/es/devis.html">Preparar mi presupuesto</a>
-      <details class="mobile-nav">
-        <summary aria-label="Abrir el menú">☰</summary>
-        <nav class="mobile-menu" aria-label="Navegación móvil">
-          <a href="#machines">Las máquinas</a>
-          <a href="/es/modeles.html">Los rodillos</a>
-          <a href="/es/photos.html">Fotos</a>
-          <a href="/es/calculer.html">Calculadora de rentabilidad</a>
-          <a href="/es/qui-sommes-nous.html">Quiénes somos</a>
-          <a href="/es/devis.html">Preparar mi presupuesto</a>
-        </nav>
-      </details>
-    </div>
-  <a class="mobile-quote-cta" href="/es/devis.html"><span class="new-label">Nuevo</span><span>Preparar mi presupuesto</span><span aria-hidden="true">→</span></a>
-  </header>
+<div class="shell header-inner">
+<a aria-label="Atelier CAL — Inicio" class="brand" href="/es/">
+<img alt="Atelier CAL" height="74" src="/logo-atelier-cal.png" width="112"/>
+</a>
+<nav aria-label="Navegación principal" class="desktop-nav">
+<a href="#machines">Las máquinas</a>
+<a href="/es/modeles.html">Los rodillos</a>
+<a href="/es/nougatine.html">Crocante</a>
+<a href="/es/photos.html">Fotos</a>
+<a href="/es/calculer.html">Rentabilidad</a>
+<a href="/es/qui-sommes-nous.html">Acerca de</a>
+</nav>
+<div class="header-actions">
+        <a class="header-whatsapp" href="https://wa.me/33677845435?text=Hola%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20las%20m%C3%A1quinas%20Atelier%20CAL." aria-label="Contactar con Atelier CAL por WhatsApp" rel="noopener"><img src="/whatsapp.svg" width="38" height="38" alt=""></a>
+<details class="language">
+<summary aria-label="País e idioma" title="País e idioma"><img alt="" height="16" src="/flag-es.svg" width="24"/><span>ES</span><span aria-hidden="true">▾</span></summary>
+<nav aria-label="País e idioma" class="language-menu">
+<a href="/" hreflang="fr" lang="fr"><img alt="" height="16" src="/flag-fr.svg" width="24"/>Français</a>
+<a href="/it/" hreflang="it" lang="it"><img alt="" height="16" src="/flag-it.svg" width="24"/>Italiano</a>
+<a aria-current="page" href="/es/" hreflang="es" lang="es"><img alt="" height="16" src="/flag-es.svg" width="24"/>Español</a>
+<a href="/en/" hreflang="en" lang="en"><img alt="" height="16" src="/flag-en.svg" width="24"/>English</a>
+<a href="/de/" hreflang="de" lang="de"><img alt="" height="16" src="/flag-de.svg" width="24"/>Deutsch</a>
+</nav>
+</details>
+<a class="header-cta" href="/es/devis.html">Preparar mi presupuesto</a>
+<details class="mobile-nav">
+<summary aria-label="Abrir el menú">☰</summary>
+<nav aria-label="Navegación móvil" class="mobile-menu">
+<a href="#machines">Las máquinas</a>
+<a href="/es/modeles.html">Los rodillos</a>
+<a href="/es/nougatine.html">Crocante</a>
+<a href="/es/photos.html">Fotos</a>
+<a href="/es/calculer.html">Calculadora de rentabilidad</a>
+<a href="/es/qui-sommes-nous.html">Quiénes somos</a>
+<a href="/es/devis.html">Preparar mi presupuesto</a>
+</nav>
+</details>
+</div>
+</div>
+<a class="mobile-quote-cta" href="/es/devis.html"><span class="new-label">Nuevo</span><span>Preparar mi presupuesto</span><span aria-hidden="true">→</span></a>
+</header>
 
   <main id="contenu">
     <section class="hero" aria-labelledby="hero-title">
@@ -799,6 +823,25 @@
 
 <section class="cal-offers-section cal-custom-offer cal-budget-offer" id="offre-petit-budget" aria-labelledby="budget-offer-title"><div class="cal-offers-wrap"><div><p class="cal-offers-eyebrow">La misma calidad Atelier CAL</p><h2 id="budget-offer-title">Oferta para presupuestos reducidos — versión de bronce</h2><p class="cal-offers-lead">Nuestro precio más accesible para una máquina motorizada con rodillos Perla de bronce: 2590 € sin IVA.</p><article class="cal-offers-card cal-custom-card"><figure class="cal-custom-photo"><img src="/assets/images/machine-bronze-perle-15mm.png" alt="Perla de bronce 15 mm" width="1672" height="941" loading="lazy"></figure><div class="cal-offers-card-body"><p class="cal-offers-included">Máquina motorizada + un par de rodillos de bronce</p><h3>Perla · diámetro de 15 mm</h3><p class="cal-offers-price"><strong>2590 €</strong> <span>sin IVA</span></p><p class="cal-offers-only">Oferta exclusiva para la máquina Perla de bronce de 15 mm.</p><a class="cal-offers-action" href="/es/machine.html?modele=perle#devis">Solicitar presupuesto <span aria-hidden="true">→</span></a><p class="cal-offers-terms"><span>Fabricación por encargo. Gastos de envío no incluidos.</span><span>Precios sin IVA. El IVA se aplica según la normativa vigente en el país de destino.</span></p></div></article></div></div></section>
 
+<section class="section plastic-home" id="version-plastique" aria-labelledby="plastic-home-title">
+  <div class="shell">
+    <div class="plastic-home-card">
+      <div class="plastic-home-image">
+        <div class="plastic-photo"><img src="/assets/images/plastique/machine-complete.png" width="941" height="1672" alt="Máquina motorizada Atelier CAL con bastidor blanco y rodillos de plástico para pastillas redondas" loading="lazy"></div>
+      </div>
+      <div class="plastic-home-copy">
+        <p class="eyebrow">Una alternativa para pequeños productores</p>
+        <h2 id="plastic-home-title">El mismo concepto.<br>Un precio más bajo.</h2>
+        <p>El bastidor y los rodillos de plástico reducen el coste de la máquina para los pequeños productores que empiezan a elaborar caramelos en lotes reducidos.</p>
+        <p class="plastic-home-detail">Caramelos de miel y de azúcar cocido · Formas básicas · Sin grabado</p>
+        <div class="plastic-price"><strong>1790 €</strong><span>sin IVA</span></div>
+        <p class="plastic-included">Máquina motorizada con un par de rodillos incluido.<br>Rodillos adicionales por <strong>solo 300&nbsp;€ el par, sin IVA</strong>.</p>
+        <span class="cal-vat-notice">Precios sin IVA. El IVA se aplica según la normativa vigente en el país de destino.</span>
+        <a class="btn btn-dark" href="/es/machine-plastique.html">Descubrir la versión de plástico ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
     <section class="why-section" aria-labelledby="why-title">
       <div class="shell why-grid">
         <div class="why-intro">
@@ -867,5 +910,23 @@
   <a class="whatsapp-float" href="https://wa.me/33677845435?text=Hola%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20las%20m%C3%A1quinas%20Atelier%20CAL." aria-label="Contactar con Atelier CAL por WhatsApp" rel="noopener">
     <span>Hablar por WhatsApp</span>
   </a>
+  <script>
+    (() => {
+      const language = document.querySelector('.language');
+      const mobileMenu = document.querySelector('.mobile-nav');
+      document.addEventListener('click', event => {
+        if (!language.contains(event.target)) language.open = false;
+      });
+      language.addEventListener('toggle', () => {
+        if (language.open) mobileMenu.open = false;
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && language.open) {
+          language.open = false;
+          language.querySelector('summary').focus();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

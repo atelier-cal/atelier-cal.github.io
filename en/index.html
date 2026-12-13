@@ -86,6 +86,7 @@
     .brand { display: inline-flex; align-items: center; flex: 0 0 auto; text-decoration: none; }
     .brand img { width: 112px; height: 74px; object-fit: contain; object-position: left center; }
     .desktop-nav { display: flex; align-items: center; gap: 24px; }
+    .header-actions { display: flex; align-items: center; gap: 14px; flex: 0 0 auto; }
     .desktop-nav > a,
     .language summary {
       color: rgba(255, 255, 255, .78);
@@ -98,11 +99,24 @@
     .desktop-nav > a:focus-visible,
     .language summary:hover { color: #fff; }
     .language { position: relative; }
-    .language summary { cursor: pointer; list-style: none; }
+    .language summary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 8px 11px;
+      border: 1px solid var(--gold-bright);
+      border-radius: 10px;
+      background: rgba(213,173,101,.08);
+      color: #fff;
+      cursor: pointer;
+      list-style: none;
+    }
+    .language img { width: 24px; height: 16px; flex: 0 0 auto; border-radius: 2px; }
     .language summary::-webkit-details-marker { display: none; }
     .language-menu {
       position: absolute;
-      top: calc(100% + 16px);
+      top: calc(100% + 10px);
       right: 0;
       width: 172px;
       padding: 8px;
@@ -112,14 +126,17 @@
       box-shadow: 0 18px 45px rgba(0,0,0,.32);
     }
     .language-menu a {
-      display: block;
+      display: flex;
+      align-items: center;
+      gap: 10px;
       padding: 9px 10px;
       border-radius: 8px;
       color: rgba(255,255,255,.8);
       text-decoration: none;
       font-size: .88rem;
     }
-    .language-menu a:hover { background: rgba(255,255,255,.08); color: #fff; }
+    .language-menu a:hover,
+    .language-menu a[aria-current="page"] { background: rgba(255,255,255,.08); color: #fff; }
     .header-cta,
     .btn {
       display: inline-flex;
@@ -566,47 +583,54 @@
 <link rel="stylesheet" href="/assets/projet-sur-mesure.css?v=20261207">
   <link rel="stylesheet" href="/assets/holiday-welcome.css?v=20261211">
   <script defer src="/assets/holiday-welcome.js?v=20261212"></script>
+<link rel="stylesheet" href="/assets/plastique.css?v=20261206">
+<link rel="stylesheet" href="/assets/product-languages.css?v=20261213">
 </head>
 
 <body>
   <a class="skip-link" href="#contenu">Skip to content</a>
   <header class="site-header">
-    <div class="shell header-inner">
-      <a class="brand" href="/en/index.html" aria-label="Atelier CAL — Home">
-        <img src="/logo-atelier-cal.png" alt="Atelier CAL" width="112" height="74">
-      </a>
-      <nav class="desktop-nav" aria-label="Main navigation">
-        <a href="#machines">The machines</a>
-        <a href="/en/modeles.html">The rollers</a>
-        <a href="/en/photos.html">Photos</a>
-        <a href="/en/calculer.html">Profitability</a>
-        <a href="/en/qui-sommes-nous.html">About</a>
-        <details class="language">
-          <summary aria-label="Change language">EN  ▾</summary>
-          <div class="language-menu">
-            <a href="/">🇫🇷  Français</a>
-            <a href="/de/index.html">🇩🇪  Deutsch</a>
-            <a href="/es/index.html">🇪🇸  Español</a>
-            <a href="/it/index.html">🇮🇹  Italiano</a>
-            <a href="/en/index.html">🇬🇧  English</a>
-          </div>
-        </details>
-      </nav>
-      <a class="header-cta" href="/en/devis.html">Build my quote</a>
-      <details class="mobile-nav">
-        <summary aria-label="Open menu">☰</summary>
-        <nav class="mobile-menu" aria-label="Mobile navigation">
-          <a href="#machines">The machines</a>
-          <a href="/en/modeles.html">The rollers</a>
-          <a href="/en/photos.html">Photos</a>
-          <a href="/en/calculer.html">Profitability calculator</a>
-          <a href="/en/qui-sommes-nous.html">About us</a>
-          <a href="/en/devis.html">Build my quote</a>
-        </nav>
-      </details>
-    </div>
-  <a class="mobile-quote-cta" href="/en/devis.html"><span class="new-label">New</span><span>Build my quote</span><span aria-hidden="true">→</span></a>
-  </header>
+<div class="shell header-inner">
+<a aria-label="Atelier CAL — Home" class="brand" href="/en/">
+<img alt="Atelier CAL" height="74" src="/logo-atelier-cal.png" width="112"/>
+</a>
+<nav aria-label="Main navigation" class="desktop-nav">
+<a href="#machines">The machines</a>
+<a href="/en/modeles.html">The rollers</a>
+<a href="/en/nougatine.html">Nougatine</a>
+<a href="/en/photos.html">Photos</a>
+<a href="/en/calculer.html">Profitability</a>
+<a href="/en/qui-sommes-nous.html">About</a>
+</nav>
+<div class="header-actions">
+        <a class="header-whatsapp" href="https://wa.me/33677845435?text=Hello%2C%20I%20would%20like%20information%20about%20Atelier%20CAL%20machines." aria-label="Contact Atelier CAL on WhatsApp" rel="noopener"><img src="/whatsapp.svg" width="38" height="38" alt=""></a>
+<details class="language">
+<summary aria-label="Country and language" title="Country and language"><img alt="" height="16" src="/flag-en.svg" width="24"/><span>EN</span><span aria-hidden="true">▾</span></summary>
+<nav aria-label="Country and language" class="language-menu">
+<a href="/" hreflang="fr" lang="fr"><img alt="" height="16" src="/flag-fr.svg" width="24"/>Français</a>
+<a href="/it/" hreflang="it" lang="it"><img alt="" height="16" src="/flag-it.svg" width="24"/>Italiano</a>
+<a href="/es/" hreflang="es" lang="es"><img alt="" height="16" src="/flag-es.svg" width="24"/>Español</a>
+<a aria-current="page" href="/en/" hreflang="en" lang="en"><img alt="" height="16" src="/flag-en.svg" width="24"/>English</a>
+<a href="/de/" hreflang="de" lang="de"><img alt="" height="16" src="/flag-de.svg" width="24"/>Deutsch</a>
+</nav>
+</details>
+<a class="header-cta" href="/en/devis.html">Build my quote</a>
+<details class="mobile-nav">
+<summary aria-label="Open menu">☰</summary>
+<nav aria-label="Mobile navigation" class="mobile-menu">
+<a href="#machines">The machines</a>
+<a href="/en/modeles.html">The rollers</a>
+<a href="/en/nougatine.html">Nougatine</a>
+<a href="/en/photos.html">Photos</a>
+<a href="/en/calculer.html">Profitability calculator</a>
+<a href="/en/qui-sommes-nous.html">About us</a>
+<a href="/en/devis.html">Build my quote</a>
+</nav>
+</details>
+</div>
+</div>
+<a class="mobile-quote-cta" href="/en/devis.html"><span class="new-label">New</span><span>Build my quote</span><span aria-hidden="true">→</span></a>
+</header>
 
   <main id="contenu">
     <section class="hero" aria-labelledby="hero-title">
@@ -799,6 +823,25 @@
 
 <section class="cal-offers-section cal-custom-offer cal-budget-offer" id="offre-petit-budget" aria-labelledby="budget-offer-title"><div class="cal-offers-wrap"><div><p class="cal-offers-eyebrow">Same Atelier CAL quality</p><h2 id="budget-offer-title">Budget-friendly offer — bronze version</h2><p class="cal-offers-lead">Our most affordable motorised machine with bronze Pearl rollers: 2590 € excl. VAT.</p><article class="cal-offers-card cal-custom-card"><figure class="cal-custom-photo"><img src="/assets/images/machine-bronze-perle-15mm.png" alt="Bronze Pearl 15 mm" width="1672" height="941" loading="lazy"></figure><div class="cal-offers-card-body"><p class="cal-offers-included">Motorised machine + one pair of bronze rollers</p><h3>Pearl · 15 mm diameter</h3><p class="cal-offers-price"><strong>2590 €</strong> <span>excl. VAT</span></p><p class="cal-offers-only">Offer exclusively for the Bronze Pearl 15 mm machine.</p><a class="cal-offers-action" href="/en/machine.html?modele=perle#devis">Request a quote <span aria-hidden="true">→</span></a><p class="cal-offers-terms"><span>Made to order. Delivery at extra cost.</span><span>Prices exclude VAT. VAT is subject to the rules in force in the destination country.</span></p></div></article></div></div></section>
 
+<section class="section plastic-home" id="version-plastique" aria-labelledby="plastic-home-title">
+  <div class="shell">
+    <div class="plastic-home-card">
+      <div class="plastic-home-image">
+        <div class="plastic-photo"><img src="/assets/images/plastique/machine-complete.png" width="941" height="1672" alt="Motorised Atelier CAL machine with a white frame and plastic rollers for round drops" loading="lazy"></div>
+      </div>
+      <div class="plastic-home-copy">
+        <p class="eyebrow">An alternative for small producers</p>
+        <h2 id="plastic-home-title">Same concept.<br>Lower price.</h2>
+        <p>A plastic frame and rollers keep the machine affordable for small producers making their first batches of sweets.</p>
+        <p class="plastic-home-detail">Honey sweets and boiled sweets · Basic shapes · No engraving</p>
+        <div class="plastic-price"><strong>1790 €</strong><span>excl. VAT</span></div>
+        <p class="plastic-included">Motorised machine with one pair of rollers included.<br>Additional rollers for <strong>only 300&nbsp;€ per pair excl. VAT</strong>.</p>
+        <span class="cal-vat-notice">Prices exclude VAT. VAT is subject to the rules in force in the destination country.</span>
+        <a class="btn btn-dark" href="/en/machine-plastique.html">Explore the plastic version ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
     <section class="why-section" aria-labelledby="why-title">
       <div class="shell why-grid">
         <div class="why-intro">
@@ -867,5 +910,23 @@
   <a class="whatsapp-float" href="https://wa.me/33677845435?text=Hello%2C%20I%20would%20like%20information%20about%20Atelier%20CAL%20machines." aria-label="Contact Atelier CAL on WhatsApp" rel="noopener">
     <span>Chat on WhatsApp</span>
   </a>
+  <script>
+    (() => {
+      const language = document.querySelector('.language');
+      const mobileMenu = document.querySelector('.mobile-nav');
+      document.addEventListener('click', event => {
+        if (!language.contains(event.target)) language.open = false;
+      });
+      language.addEventListener('toggle', () => {
+        if (language.open) mobileMenu.open = false;
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && language.open) {
+          language.open = false;
+          language.querySelector('summary').focus();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

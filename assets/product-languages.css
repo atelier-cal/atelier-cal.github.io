@@ -1,0 +1,61 @@
+/* Home and product pages share the same country switcher. */
+.site-header .header-actions { flex-shrink: 0; }
+.site-header .mobile-menu { max-height: calc(100dvh - 100px); overflow-y: auto; }
+.site-footer > p.container { width: min(calc(100% - 40px), var(--max)); margin: 20px auto 0; }
+.plastic-home .plastic-included strong { color: #694d23; }
+html:not([lang="fr"]) main .cal-vat-notice {
+  display: block;
+  padding: 12px 15px;
+  border-left: 4px solid #c89b50;
+  border-radius: 0 10px 10px 0;
+  background: #c89b5015;
+  color: #4a4236;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.plastic-home-copy, .plastic-page, .ng-page { overflow-wrap: anywhere; }
+.plastic-home-copy .btn, .plastic-page .btn, .ng-page .btn { max-width: 100%; text-align: center; }
+.plastic-candy figcaption { hyphens: auto; }
+.plastic-page .plastic-form, .plastic-page .plastic-contact > div { min-width: 0; }
+@media (min-width: 1051px) and (max-width: 1199px) {
+  .site-header .header-inner, .site-header .desktop-nav { gap: 14px; }
+  .site-header .desktop-nav > a { font-size: .82rem; }
+}
+@media (max-width: 1050px) {
+  .site-header .desktop-nav { display: none; }
+  .site-header .mobile-nav { display: block; }
+}
+@media (min-width: 761px) and (max-width: 1080px) {
+  .plastic-page .plastic-shape-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plastic-page .plastic-form .form-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .site-header .header-inner, .site-header .header-actions { gap: 10px; }
+  .plastic-page .plastic-intro h1, .ng-page h1 { font-size: clamp(32px, 10.6vw, 45px); }
+  .plastic-page .plastic-compare-card h3 { font-size: clamp(21px, 6vw, 27px); }
+  .plastic-page .plastic-shape-panel { padding: 18px; }
+  .ng-page .ng-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35em; }
+  .ng-page .ng-price strong { white-space: nowrap; }
+  .ng-page h2, .plastic-page h2, .plastic-home-copy h2 { hyphens: auto; }
+}
+
+.header-whatsapp { display: none; }
+@media (max-width: 850px) {
+  .header-whatsapp {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+  }
+  .whatsapp-float { display: none; }
+  .site-footer { padding-bottom: 32px; }
+  html:has(.mobile-quote-cta) { scroll-padding-top: 144px; }
+}
+@media (max-width: 370px) {
+  .site-header .header-actions { gap: 6px; }
+  .site-header .language summary { padding-inline: 8px; }
+  .site-header .brand img { width: 76px; }
+  .site-header .language-menu { right: -25px; }
+  .site-header .mobile-quote-cta { font-size: 14px; gap: 8px; }
+}
